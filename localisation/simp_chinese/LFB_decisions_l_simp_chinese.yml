@@ -129,7 +129,7 @@
   COX_fam:0 "2 单位的机床和 1 单位的空闲工人\n将会被分配给这项任务\n完成建设后，我们的工人将会归队"
 
   COX_industry_recovery:0 "新疆工业恢复计划"
-  COX_industry_recovery_desc:0 "土地改革的顺利完成，使得我们终于能够分出精力来处理新疆工业的烂摊子。在盛世才无能的治理之下，消极怠工已经成为了一种弥漫在工人之间的风气，无人维护的机床连开动起来都显得困难，罔论制造任何产品了。我们将通过抢修、购买机器和培训工人等等手段，挽救摇摇欲坠的新疆工业。"
+  COX_industry_recovery_desc:0 "\n\n\n\n\n\n土地改革的顺利完成，使得我们终于能够分出精力来处理新疆工业的烂摊子。在盛世才无能的治理之下，消极怠工已经成为了一种弥漫在工人之间的风气，无人维护的机床连开动起来都显得困难，罔论制造任何产品了。我们将通过抢修、购买机器和培训工人等等手段，挽救摇摇欲坠的新疆工业。"
   COX_Consume_machine_tools_to_create_GDP:0 "消耗机床创造GDP"
   COX_Refurbishment_of_old_equipment:0 "翻修旧有设备"
   COX_Imported_Buryat_equipment:0 "进口布里亚特设备"
@@ -181,7 +181,7 @@
   debug_COX_shaoqi_go_to_XBJ:0 "潇洒哥莅临西北局"
   debug_COX_shaoqi_go_to_XBJ_desc:0 "我蛋哥来西北局了嗷，看到你马家军必须得给你头套薅一地！"
  COX_red_guards:0 "赤卫队"
- COX_red_guards_desc:0 "围绕赤卫队与破坏小组的编成、装备、训练与边境秩序；军事改革也在这一个决议组里推进。"
+ COX_red_guards_desc:0 "\n\n\n\n\n\n\n\n\n\n\n围绕赤卫队与破坏小组的编成、装备、训练与边境秩序；军事改革也在这一个决议组里推进。"
  COX_issue_aa_weapons:0 "给赤卫队派发防空武器"
  COX_issue_aa_weapons_desc:0 "我们已经掌握了单兵防空武器的制造。把它配发到每个赤卫队营，部队在敌机低空扫射时就能还击，而不只是挖壕躲避。\n\n注意：配发之后部队会持续消耗单兵防空装备，请先确保生产线正在运转，不然会造成部队战斗力低下（黄条不满）。"
  red_Guards_aa:0 "赤卫队防空武器配发"

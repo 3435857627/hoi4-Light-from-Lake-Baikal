@@ -128,7 +128,7 @@ COX_fae:0 "4 units of machine tools and 2 units of idle workers\nwill be allocat
 COX_fam:0 "2 units of machine tools and 1 unit of idle workers\nwill be allocated to this task.\nAfter completion, our workers will return to the central area."
 
 COX_industry_recovery:0 "Xinjiang Industrial Recovery Plan"
-COX_industry_recovery_desc:0 "\n\n\n\n\n\n\n\n\n\nWith the successful completion of the land reform, we can finally focus on addressing the mess of Xinjiang's industry. Under Sheng Shicai's incompetent rule, slackness has become widespread among workers, with unmanned machine tools difficult to even start, let alone produce any goods. We will revive Xinjiang's crumbling industry through repairs, purchasing machinery, and training workers."
+COX_industry_recovery_desc:0 "\n\n\n\n\n\nWith the successful completion of the land reform, we can finally focus on addressing the mess of Xinjiang's industry. Under Sheng Shicai's incompetent rule, slackness has become widespread among workers, with unmanned machine tools difficult to even start, let alone produce any goods. We will revive Xinjiang's crumbling industry through repairs, purchasing machinery, and training workers."
 COX_Consume_machine_tools_to_create_GDP:0 "Consume Machine Tools to Create GDP"
 COX_Refurbishment_of_old_equipment:0 "Refurbish Old Equipment"
 COX_Imported_Buryat_equipment:0 "Imported Buryat Equipment"
@@ -242,7 +242,7 @@ COX_Liberate_Shaanxi_desc:0 "\n\n\n\n\n\n§RThe earth awakens, thunder roars!§!
 COX_occupying_Shaanxi:0 "The Red Army is Liberating Shaanxi"
 COX_Shaanxi_runaway:0 "Countdown to Fu Zuoyi joining the National Protection Army"
  COX_red_guards:0 "Red Guards"
- COX_red_guards_desc:0 "Formation, equipment and training of the Red Guards and their demolition teams. Only after the Red Army was rebuilt did these questions become practical ones."
+ COX_red_guards_desc:0 "\n\n\n\n\n\n\n\n\n\n\n\nFormation, equipment and training of the Red Guards and their demolition teams. Only after the Red Army was rebuilt did these questions become practical ones."
  COX_issue_aa_weapons:0 "Issue Anti-Air Weapons to the Red Guards"
  COX_issue_aa_weapons_desc:0 "We can now manufacture man-portable anti-air weapons. Issued to every Red Guards battalion, our troops will be able to answer low-flying aircraft instead of only digging in.\n\nNote: once issued, units will consume man-portable anti-air equipment continuously. Make sure a production line is running first."
  red_Guards_aa:0 "Red Guards Anti-Air Issue"
