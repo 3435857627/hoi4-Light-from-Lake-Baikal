@@ -15,3 +15,5 @@
   RULE_OPTION_LFB_CA_FRAMEWORK_DISABLED_DESC: "为了适配本模组对中亚地区的设计改动以及即将到来的内容更新，原版的中亚框架内容将会被§G禁用§!。"
   RULE_OPTION_LFB_CA_FRAMEWORK_ENABLED: "§R启用§!"
   RULE_OPTION_LFB_CA_FRAMEWORK_ENABLED_DESC: "启用原版中亚框架内容\n\n注意：这一选项可能会导致兼容性问题，强烈§R不建议开启§!\n"
+ RULE_OPTION_LONG_YUN_ORTHODOX: "§R护国军战败（正统线）§!"
+ RULE_OPTION_LONG_YUN_ORTHODOX_DESC: "伟大的第三次长征。\n\n龙云与护国军终将在南京与东京的夹击下败亡，西南中央将被迫丢下根据地，穿越雪山与戈壁，向西北苏区作最后的转移。这是中国革命最凶险的一条路，也是唯一还活着的路。"

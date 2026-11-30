@@ -111,3 +111,5 @@
   COX_Hidden_factory_tt:0 "We will gain additional production units, but such industrial mobilization will reduce our infiltration."
   COX_rebuild_Lanzhou_industry:0"Rebuild Lanzhou's Industry"
   COX_rebuild_Lanzhou_industry_tt:0"This will increase our integration of the two regions!"
+ RULE_OPTION_LONG_YUN_ORTHODOX:0"§RDefeat of the National Protection Army (Orthodox Line)§!"
+ RULE_OPTION_LONG_YUN_ORTHODOX_DESC:0"The great third Long March.\n\nLong Yun and the National Protection Army will be crushed between Nanjing and Tokyo. The Southwestern Central Committee must abandon its base and cross the snow mountains and the Gobi to reach the northwest — the most dangerous road of the Chinese revolution, and the only one still alive."
