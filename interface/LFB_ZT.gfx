@@ -10,11 +10,11 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_ZT_yichan"
-		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/文物-图标.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_wenwu"
-		texturefile = "gfx/scripted_gui/COX_ZT/文物-图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产图标.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_laosu"

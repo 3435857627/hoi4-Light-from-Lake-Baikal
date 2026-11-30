@@ -13,3 +13,36 @@ defined_text = {
 		localization_key = "COX_ZT_stage_name_3"
 	}
 }
+
+
+defined_text = {
+	name = COX_ZT_carried_summary
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 1 } }
+		localization_key = "COX_ZT_carried_1"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 2 } }
+		localization_key = "COX_ZT_carried_2"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 3 } }
+		localization_key = "COX_ZT_carried_3"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 4 } }
+		localization_key = "COX_ZT_carried_4"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 5 } }
+		localization_key = "COX_ZT_carried_5"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 6 } }
+		localization_key = "COX_ZT_carried_6"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_carry_count = 7 } }
+		localization_key = "COX_ZT_carried_7"
+	}
+}

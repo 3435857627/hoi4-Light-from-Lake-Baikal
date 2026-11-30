@@ -13,6 +13,7 @@ COX_ZT_carry_xnld = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		set_country_flag = COX_ZT_carry_xnld
+		add_to_variable = { COX_ZT_carry_count = 1 }
 		add_to_variable = { COX_ZT_exp = 3 }
 	}
 }
@@ -29,6 +30,7 @@ COX_ZT_carry_yichan = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		set_country_flag = COX_ZT_carry_yichan
+		add_to_variable = { COX_ZT_carry_count = 1 }
 		add_to_variable = { COX_ZT_exp = 1 }
 	}
 }
@@ -45,6 +47,7 @@ COX_ZT_carry_wenwu = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		set_country_flag = COX_ZT_carry_wenwu
+		add_to_variable = { COX_ZT_carry_count = 1 }
 		add_to_variable = { COX_ZT_exp = 4 }
 	}
 }
@@ -61,6 +64,7 @@ COX_ZT_carry_laosu = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		set_country_flag = COX_ZT_carry_laosu
+		add_to_variable = { COX_ZT_carry_count = 1 }
 		add_to_variable = { COX_ZT_exp = 1 }
 	}
 }
@@ -77,6 +81,7 @@ COX_ZT_carry_yiyuan = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		set_country_flag = COX_ZT_carry_yiyuan
+		add_to_variable = { COX_ZT_carry_count = 1 }
 		add_to_variable = { COX_ZT_exp = 4 }
 	}
 }
@@ -93,6 +98,7 @@ COX_ZT_carry_redarmy = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		set_country_flag = COX_ZT_carry_redarmy
+		add_to_variable = { COX_ZT_carry_count = 1 }
 		add_to_variable = { COX_ZT_exp = 10 }
 	}
 }
@@ -109,6 +115,7 @@ COX_ZT_drop_xnld = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		clr_country_flag = COX_ZT_carry_xnld
+		subtract_from_variable = { COX_ZT_carry_count = 1 }
 		subtract_from_variable = { COX_ZT_exp = 3 }
 		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
 	}
@@ -126,6 +133,7 @@ COX_ZT_drop_yichan = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		clr_country_flag = COX_ZT_carry_yichan
+		subtract_from_variable = { COX_ZT_carry_count = 1 }
 		subtract_from_variable = { COX_ZT_exp = 1 }
 		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
 	}
@@ -143,6 +151,7 @@ COX_ZT_drop_wenwu = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		clr_country_flag = COX_ZT_carry_wenwu
+		subtract_from_variable = { COX_ZT_carry_count = 1 }
 		subtract_from_variable = { COX_ZT_exp = 4 }
 		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
 	}
@@ -160,6 +169,7 @@ COX_ZT_drop_laosu = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		clr_country_flag = COX_ZT_carry_laosu
+		subtract_from_variable = { COX_ZT_carry_count = 1 }
 		subtract_from_variable = { COX_ZT_exp = 1 }
 		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
 	}
@@ -177,6 +187,7 @@ COX_ZT_drop_yiyuan = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		clr_country_flag = COX_ZT_carry_yiyuan
+		subtract_from_variable = { COX_ZT_carry_count = 1 }
 		subtract_from_variable = { COX_ZT_exp = 4 }
 		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
 	}
@@ -194,6 +205,7 @@ COX_ZT_drop_redarmy = {
 	ai_will_do = { factor = 0 }
 	complete_effect = {
 		clr_country_flag = COX_ZT_carry_redarmy
+		subtract_from_variable = { COX_ZT_carry_count = 1 }
 		subtract_from_variable = { COX_ZT_exp = 10 }
 		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
 	}

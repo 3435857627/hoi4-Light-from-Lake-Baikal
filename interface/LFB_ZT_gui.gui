@@ -79,6 +79,28 @@ guiTypes = {
 			position = { x = 435 y = 70 }
 		}
 
+		# 底部：左侧图片框 + 右侧携带物资介绍
+		iconType = {
+			name = "COX_ZT_carried_pic"
+			spriteType = "GFX_ZT_pic_xnld"
+			position = { x = 20 y = 360 }
+			scale = 0.5
+		}
+		iconType = {
+			name = "COX_ZT_carried_pic_frame"
+			spriteType = "GFX_ZT_outer"
+			position = { x = 20 y = 360 }
+			scale = 0.5
+		}
+		instantTextBoxType = {
+			name = "COX_ZT_carried_text"
+			position = { x = 280 y = 380 }
+			font = "hoi_18b"
+			text = "COX_ZT_carried_summary"
+			maxWidth = 200
+			format = center
+		}
+
 		instantTextBoxType = {
 			name = "COX_ZT_stage_text"
 			position = { x = 150 y = 30 }

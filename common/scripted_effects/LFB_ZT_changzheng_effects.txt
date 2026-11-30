@@ -12,6 +12,8 @@ LFB_ZT_start_changzheng = {
 	set_country_flag = COX_ZT_carry_core
 	set_variable = { COX_ZT_org = 100 }
 	set_variable = { COX_ZT_exp = 0 }
+	set_variable = { COX_ZT_carry_count = 1 }
+	set_variable = { COX_ZT_lost = 0 }
 	set_variable = { COX_ZT_red = 3 }
 	set_variable = { COX_ZT_day = 0 }
 	set_variable = { COX_ZT_stage = 1 }
@@ -36,11 +38,11 @@ LFB_ZT_settle_phase1 = {
 	}
 	# 转阶段附带的固定效果
 	if = {
-		limit = { has_country_flag = COX_ZT_carry_refugee }
+		limit = { has_country_flag = COX_ZT_refugees }
 		add_manpower = 50000
 	}
 	if = {
-		limit = { has_country_flag = COX_ZT_raid_supply }
+		limit = { has_country_flag = COX_ZT_raided_supply }
 		if = { limit = { has_variable = LFB_ZT_gears } add_to_variable = { LFB_ZT_gears = 1 } else = { set_variable = { LFB_ZT_gears = 1 } } }
 	}
 	# 红军主力留在西北局：整体暴露值 -10
@@ -73,13 +75,60 @@ LFB_ZT_finish_changzheng = {
 
 # 抵达奖励：按携带并成功抵达的物资发放
 LFB_ZT_arrival_rewards = {
-	if = { limit = { has_country_flag = COX_ZT_carry_core } add_political_power = 50 }
-	if = { limit = { has_country_flag = COX_ZT_carry_xnld } add_political_power = 50 }
-	if = { limit = { has_country_flag = COX_ZT_carry_yichan } add_political_power = 150 add_stability = 0.1 add_war_support = 0.1 }
-	if = { limit = { has_country_flag = COX_ZT_carry_hgjun } add_political_power = 50 }
-	if = { limit = { has_country_flag = COX_ZT_carry_laosu } add_political_power = 50 }
-	if = { limit = { has_country_flag = COX_ZT_carry_yiyuan } add_political_power = 50 }
-	if = { limit = { has_country_flag = COX_ZT_carry_redarmy } add_political_power = 50 }
+	# 抵达时按丢失件数打折：0 件全给；1 件只保住核心与师生；2 件以上只剩核心
+	if = {
+		limit = { has_country_flag = COX_ZT_carry_core }
+		add_political_power = 50
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_xnld
+			NOT = { check_variable = { COX_ZT_lost > 0 } }
+		}
+		add_political_power = 50
+		add_tech_bonus = { bonus = 0.5 uses = 1 category = industry name = industry }
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_yichan
+			NOT = { check_variable = { COX_ZT_lost > 0 } }
+		}
+		add_political_power = 150
+		add_stability = 0.1
+		add_war_support = 0.1
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_wenwu
+			NOT = { check_variable = { COX_ZT_lost > 1 } }
+		}
+		add_political_power = 50
+		add_tech_bonus = { bonus = 0.5 uses = 1 category = industry name = industry }
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_laosu
+			NOT = { check_variable = { COX_ZT_lost > 1 } }
+		}
+		add_political_power = 50
+		add_command_power = 20
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_yiyuan
+			NOT = { check_variable = { COX_ZT_lost > 1 } }
+		}
+		add_political_power = 50
+		add_manpower = 20000
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_redarmy
+			NOT = { check_variable = { COX_ZT_lost > 1 } }
+		}
+		add_political_power = 50
+		army_experience = 50
+	}
 }
 
 # 行军阶段每 15 天掷一次事件（敌后行军 / 青甘跋涉 两套池子）
