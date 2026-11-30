@@ -1,0 +1,83 @@
+# 正统线：再次长征（全球冲突）核心状态机
+# 变量（国家 COX）：
+#   COX_ZT_org   组织度  100 -> 0
+#   COX_ZT_exp   暴露值  0 起，准备阶段每带一件物资累加
+#   COX_ZT_red   红军力量 3 起
+#   COX_ZT_day   已过天数
+#   COX_ZT_stage 1 准备 / 2 敌后行军 / 3 青甘跋涉
+
+LFB_ZT_start_changzheng = {
+	clr_country_flag = COX_ZT_changzheng_active
+	set_country_flag = COX_ZT_changzheng_active
+	set_country_flag = COX_ZT_carry_core
+	set_variable = { COX_ZT_org = 100 }
+	set_variable = { COX_ZT_exp = 0 }
+	set_variable = { COX_ZT_red = 3 }
+	set_variable = { COX_ZT_day = 0 }
+	set_variable = { COX_ZT_stage = 1 }
+}
+
+# 每次判定：组织度 -= (事件降低值 + 暴露值)，不低于 0
+LFB_ZT_org_hit = {
+	add_to_variable = { COX_ZT_org = event_loss_value }
+	clamp_variable = { var = COX_ZT_org min = 0 max = 100 }
+}
+
+# 敌后行军结束（第 105 天）结算
+LFB_ZT_settle_phase1 = {
+	log = "LFB ZT: phase1 settlement"
+	if = {
+		limit = { check_variable = { COX_ZT_org < 50 } }
+		add_to_variable = { COX_ZT_lost = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { COX_ZT_org < 70 } }
+		add_to_variable = { COX_ZT_lost = 1 }
+	}
+	# 转阶段附带的固定效果
+	if = {
+		limit = { has_country_flag = COX_ZT_carry_refugee }
+		add_manpower = 50000
+	}
+	if = {
+		limit = { has_country_flag = COX_ZT_raid_supply }
+		if = { limit = { has_variable = LFB_ZT_gears } add_to_variable = { LFB_ZT_gears = 1 } else = { set_variable = { LFB_ZT_gears = 1 } } }
+	}
+	# 红军主力留在西北局：整体暴露值 -10
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_carry_redarmy
+			check_variable = { COX_ZT_red > 0 }
+		}
+		subtract_from_variable = { COX_ZT_exp = 10 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+	set_variable = { COX_ZT_org = 100 }
+}
+
+# 青甘跋涉结束（第 150 天）结算并发放抵达奖励
+LFB_ZT_finish_changzheng = {
+	log = "LFB ZT: finish"
+	if = {
+		limit = { check_variable = { COX_ZT_org < 50 } }
+		add_to_variable = { COX_ZT_lost = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { COX_ZT_org < 70 } }
+		add_to_variable = { COX_ZT_lost = 1 }
+	}
+	clr_country_flag = COX_ZT_changzheng_active
+	set_country_flag = COX_ZT_changzheng_done
+	LFB_ZT_arrival_rewards = yes
+}
+
+# 抵达奖励：按携带并成功抵达的物资发放
+LFB_ZT_arrival_rewards = {
+	if = { limit = { has_country_flag = COX_ZT_carry_core } add_political_power = 50 }
+	if = { limit = { has_country_flag = COX_ZT_carry_xnld } add_political_power = 50 }
+	if = { limit = { has_country_flag = COX_ZT_carry_yichan } add_political_power = 150 add_stability = 0.1 add_war_support = 0.1 }
+	if = { limit = { has_country_flag = COX_ZT_carry_hgjun } add_political_power = 50 }
+	if = { limit = { has_country_flag = COX_ZT_carry_laosu } add_political_power = 50 }
+	if = { limit = { has_country_flag = COX_ZT_carry_yiyuan } add_political_power = 50 }
+	if = { limit = { has_country_flag = COX_ZT_carry_redarmy } add_political_power = 50 }
+}

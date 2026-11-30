@@ -1,0 +1,201 @@
+# 正统线：再次长征——准备阶段携带物资（7 项）
+# 携带 = 增加暴露值；取消 = 还原暴露值。核心自动携带、不可取消。
+
+COX_ZT_carry_xnld = {
+	icon = GFX_ZT_xnld
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		NOT = { has_country_flag = COX_ZT_carry_xnld }
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		set_country_flag = COX_ZT_carry_xnld
+		add_to_variable = { COX_ZT_exp = 3 }
+	}
+}
+
+COX_ZT_carry_yichan = {
+	icon = GFX_ZT_yichan
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		NOT = { has_country_flag = COX_ZT_carry_yichan }
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		set_country_flag = COX_ZT_carry_yichan
+		add_to_variable = { COX_ZT_exp = 1 }
+	}
+}
+
+COX_ZT_carry_wenwu = {
+	icon = GFX_ZT_wenwu
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		NOT = { has_country_flag = COX_ZT_carry_wenwu }
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		set_country_flag = COX_ZT_carry_wenwu
+		add_to_variable = { COX_ZT_exp = 4 }
+	}
+}
+
+COX_ZT_carry_laosu = {
+	icon = GFX_ZT_laosu
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		NOT = { has_country_flag = COX_ZT_carry_laosu }
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		set_country_flag = COX_ZT_carry_laosu
+		add_to_variable = { COX_ZT_exp = 1 }
+	}
+}
+
+COX_ZT_carry_yiyuan = {
+	icon = GFX_ZT_yiyuan
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		NOT = { has_country_flag = COX_ZT_carry_yiyuan }
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		set_country_flag = COX_ZT_carry_yiyuan
+		add_to_variable = { COX_ZT_exp = 4 }
+	}
+}
+
+COX_ZT_carry_redarmy = {
+	icon = GFX_ZT_redarmy
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		NOT = { has_country_flag = COX_ZT_carry_redarmy }
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		set_country_flag = COX_ZT_carry_redarmy
+		add_to_variable = { COX_ZT_exp = 10 }
+	}
+}
+
+COX_ZT_drop_xnld = {
+	icon = GFX_ZT_xnld
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		has_country_flag = COX_ZT_carry_xnld
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		clr_country_flag = COX_ZT_carry_xnld
+		subtract_from_variable = { COX_ZT_exp = 3 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+}
+
+COX_ZT_drop_yichan = {
+	icon = GFX_ZT_yichan
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		has_country_flag = COX_ZT_carry_yichan
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		clr_country_flag = COX_ZT_carry_yichan
+		subtract_from_variable = { COX_ZT_exp = 1 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+}
+
+COX_ZT_drop_wenwu = {
+	icon = GFX_ZT_wenwu
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		has_country_flag = COX_ZT_carry_wenwu
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		clr_country_flag = COX_ZT_carry_wenwu
+		subtract_from_variable = { COX_ZT_exp = 4 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+}
+
+COX_ZT_drop_laosu = {
+	icon = GFX_ZT_laosu
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		has_country_flag = COX_ZT_carry_laosu
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		clr_country_flag = COX_ZT_carry_laosu
+		subtract_from_variable = { COX_ZT_exp = 1 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+}
+
+COX_ZT_drop_yiyuan = {
+	icon = GFX_ZT_yiyuan
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		has_country_flag = COX_ZT_carry_yiyuan
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		clr_country_flag = COX_ZT_carry_yiyuan
+		subtract_from_variable = { COX_ZT_exp = 4 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+}
+
+COX_ZT_drop_redarmy = {
+	icon = GFX_ZT_redarmy
+	visible = {
+		tag = COX
+		has_country_flag = COX_ZT_changzheng_active
+		has_country_flag = COX_ZT_carry_redarmy
+	}
+	available = { check_variable = { COX_ZT_stage = 1 } }
+	cost = 0
+	ai_will_do = { factor = 0 }
+	complete_effect = {
+		clr_country_flag = COX_ZT_carry_redarmy
+		subtract_from_variable = { COX_ZT_exp = 10 }
+		clamp_variable = { var = COX_ZT_exp min = 0 max = 1000 }
+	}
+}
+

@@ -335,6 +335,25 @@ on_actions = {
 	}
 	on_daily_COX = {
 		effect = {
+			# 正统线：再次长征的阶段推进（30 / 105 / 150 天）
+			if = {
+				limit = { has_country_flag = COX_ZT_changzheng_active }
+				add_to_variable = { COX_ZT_day = 1 }
+				if = {
+					limit = { check_variable = { COX_ZT_stage = 1 } check_variable = { COX_ZT_day = 30 } }
+					set_variable = { COX_ZT_stage = 2 }
+					country_event = { id = COX_ZT.2 days = 0 }
+				}
+				if = {
+					limit = { check_variable = { COX_ZT_stage = 2 } check_variable = { COX_ZT_day = 105 } }
+					set_variable = { COX_ZT_stage = 3 }
+					LFB_ZT_settle_phase1 = yes
+				}
+				if = {
+					limit = { check_variable = { COX_ZT_day = 150 } }
+					LFB_ZT_finish_changzheng = yes
+				}
+			}
 			# 正统线兜底：龙云若被事件直接吞并（未走投降流程），这里补一次西南结算
 			if = {
 				limit = {

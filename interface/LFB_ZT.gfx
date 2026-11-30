@@ -1,0 +1,105 @@
+spriteTypes = {
+	# 图标（决议用）
+	spriteType = {
+		name = "GFX_ZT_core"
+		texturefile = "gfx/scripted_gui/COX_ZT/介绍.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_xnld"
+		texturefile = "gfx/scripted_gui/COX_ZT/西南联大图标.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_yichan"
+		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产图标.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_wenwu"
+		texturefile = "gfx/scripted_gui/COX_ZT/文物-图标.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_laosu"
+		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人图标.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_yiyuan"
+		texturefile = "gfx/scripted_gui/COX_ZT/医院图标.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_redarmy"
+		texturefile = "gfx/scripted_gui/COX_ZT/红军主力图标.png"
+	}
+	# 大图（携带物资介绍用）
+	spriteType = {
+		name = "GFX_ZT_pic_xnld"
+		texturefile = "gfx/scripted_gui/COX_ZT/西南联大.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_yichan"
+		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_wenwu"
+		texturefile = "gfx/scripted_gui/COX_ZT/文物.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_laosu"
+		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_yiyuan"
+		texturefile = "gfx/scripted_gui/COX_ZT/卫生队.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_redarmy"
+		texturefile = "gfx/scripted_gui/COX_ZT/红军主力.png"
+	}
+	# 面板与仪表
+	spriteType = {
+		name = "GFX_ZT_frame"
+		texturefile = "gfx/scripted_gui/COX_ZT/框架2.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_outer"
+		texturefile = "gfx/scripted_gui/COX_ZT/外框.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_bg"
+		texturefile = "gfx/scripted_gui/COX_ZT/背景.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_route1"
+		texturefile = "gfx/scripted_gui/COX_ZT/路线1.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_route2"
+		texturefile = "gfx/scripted_gui/COX_ZT/路线2.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_route2_loc"
+		texturefile = "gfx/scripted_gui/COX_ZT/路线2地点.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_route3"
+		texturefile = "gfx/scripted_gui/COX_ZT/路线3.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_marker"
+		texturefile = "gfx/scripted_gui/COX_ZT/地点.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_gauge_exp_full"
+		texturefile = "gfx/scripted_gui/COX_ZT/暴露值（满）.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_gauge_exp_empty"
+		texturefile = "gfx/scripted_gui/COX_ZT/暴露值（空）.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_gauge_org_full"
+		texturefile = "gfx/scripted_gui/COX_ZT/组织度（满）.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_gauge_org_empty"
+		texturefile = "gfx/scripted_gui/COX_ZT/组织度（空）.png"
+	}
+}

@@ -1,0 +1,10 @@
+# 正统线：再次长征（全球冲突）
+COX_ZT_changzheng = {
+	icon = GFX_ZT_core
+	allowed = { tag = COX }
+	visible = {
+		has_country_flag = COX_ZT_changzheng_active
+	}
+	available = { always = yes }
+	visible_when_empty = yes
+}
