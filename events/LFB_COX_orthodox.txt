@@ -17,7 +17,9 @@ country_event = {
             COX = {
                 set_country_flag = COX_ZT_crisis
                 set_country_flag = COX_ZT_arrival_pending
-                change_tag_from = ROOT
+                change_tag_from = ROOT
+                # 切到危机国策树
+                load_focus_tree = { tree = COX_Orthodox_Line_Start keep_completed = no }
             }
             # 高宗武的西南攻势：给南京一个隐藏加速 buff，龙云败亡后移除
             CHI = {

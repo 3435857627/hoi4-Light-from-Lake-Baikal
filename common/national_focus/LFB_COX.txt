@@ -3993,6 +3993,10 @@ focus_tree = {
 	id = COX_Orthodox_Line_Start#正统线开始国策
 	country = {
 		factor = 0
+		modifier = {
+			add = 10
+			tag = COX
+		}
 	}
 	default = no
 
@@ -4003,6 +4007,11 @@ focus_tree = {
 		x = 0
 		y = 0
 		cost = 2
+
+		hidden_effect = {
+			set_country_flag = COX_ZT_changzheng_unlocked
+			country_event = { id = COX_ZT.1 days = 0 }
+		}
 
 		ai_will_do = {
 			factor = 10
