@@ -81,3 +81,26 @@ LFB_ZT_arrival_rewards = {
 	if = { limit = { has_country_flag = COX_ZT_carry_yiyuan } add_political_power = 50 }
 	if = { limit = { has_country_flag = COX_ZT_carry_redarmy } add_political_power = 50 }
 }
+
+# 行军阶段每 15 天掷一次事件（敌后行军 / 青甘跋涉 两套池子）
+LFB_ZT_roll_ambush = {
+	random_list = {
+		1.0 = { country_event = { id = COX_ZT.3 days = 0 } }
+		1.0 = { country_event = { id = COX_ZT.4 days = 0 } }
+		1.0 = { country_event = { id = COX_ZT.5 days = 0 } }
+		0.5 = { country_event = { id = COX_ZT.6 days = 0 } }
+		0.5 = { country_event = { id = COX_ZT.7 days = 0 } }
+		1.0 = { country_event = { id = COX_ZT.8 days = 0 } }
+		0.25 = { country_event = { id = COX_ZT.9 days = 0 } }
+		1.5 = { country_event = { id = COX_ZT.10 days = 0 } }
+	}
+}
+
+LFB_ZT_roll_desert = {
+	random_list = {
+		1.5 = { country_event = { id = COX_ZT.11 days = 0 } }
+		1.0 = { country_event = { id = COX_ZT.12 days = 0 } }
+		1.0 = { country_event = { id = COX_ZT.13 days = 0 } }
+		0.25 = { country_event = { id = COX_ZT.14 days = 0 } }
+	}
+}

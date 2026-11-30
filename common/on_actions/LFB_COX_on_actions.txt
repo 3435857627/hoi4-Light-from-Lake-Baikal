@@ -354,6 +354,31 @@ on_actions = {
 					LFB_ZT_finish_changzheng = yes
 				}
 			}
+			# 行军阶段：每 15 天掷一次随机事件
+			if = {
+				limit = {
+					has_country_flag = COX_ZT_changzheng_active
+					check_variable = { COX_ZT_stage = 2 }
+					OR = {
+						check_variable = { COX_ZT_day = 45 }
+						check_variable = { COX_ZT_day = 60 }
+						check_variable = { COX_ZT_day = 75 }
+						check_variable = { COX_ZT_day = 90 }
+					}
+				}
+				LFB_ZT_roll_ambush = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = COX_ZT_changzheng_active
+					check_variable = { COX_ZT_stage = 3 }
+					OR = {
+						check_variable = { COX_ZT_day = 120 }
+						check_variable = { COX_ZT_day = 135 }
+					}
+				}
+				LFB_ZT_roll_desert = yes
+			}
 			# 正统线兜底：龙云若被事件直接吞并（未走投降流程），这里补一次西南结算
 			if = {
 				limit = {
