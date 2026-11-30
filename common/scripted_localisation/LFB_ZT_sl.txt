@@ -1,0 +1,15 @@
+defined_text = {
+	name = COX_ZT_stage_name_text
+	text = {
+		trigger = { check_variable = { COX_ZT_stage = 1 } }
+		localization_key = "COX_ZT_stage_name_1"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_stage = 2 } }
+		localization_key = "COX_ZT_stage_name_2"
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_stage = 3 } }
+		localization_key = "COX_ZT_stage_name_3"
+	}
+}

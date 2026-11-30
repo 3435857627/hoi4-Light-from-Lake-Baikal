@@ -1,0 +1,36 @@
+scripted_gui = {
+	COX_ZT_GUI = {
+		context_type = player_context
+		window_name = "COX_ZT_GUI"
+
+		visible = {
+			has_country_flag = COX_ZT_changzheng_active
+		}
+
+		triggers = {
+			# 阶段路线：1 准备 / 2 敌后行军 / 3 青甘跋涉
+			COX_ZT_route_1_visible = {
+				check_variable = { COX_ZT_stage = 1 }
+			}
+			COX_ZT_route_2_visible = {
+				check_variable = { COX_ZT_stage = 2 }
+			}
+			COX_ZT_route_3_visible = {
+				check_variable = { COX_ZT_stage = 3 }
+			}
+			# 组织度与暴露值：用满/空两张图粗粒度表现
+			COX_ZT_gauge_org_full_visible = {
+				check_variable = { COX_ZT_org > 50 }
+			}
+			COX_ZT_gauge_org_empty_visible = {
+				NOT = { check_variable = { COX_ZT_org > 50 } }
+			}
+			COX_ZT_gauge_exp_full_visible = {
+				check_variable = { COX_ZT_exp > 10 }
+			}
+			COX_ZT_gauge_exp_empty_visible = {
+				NOT = { check_variable = { COX_ZT_exp > 10 } }
+			}
+		}
+	}
+}

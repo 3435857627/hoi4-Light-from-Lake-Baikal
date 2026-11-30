@@ -1,0 +1,91 @@
+guiTypes = {
+	containerWindowType = {
+		name = "COX_ZT_GUI"
+		position = { x = 90 y = 40 }
+		size = { width = 500 height = 520 }
+		Orientation = center
+		Origo = center
+		clipping = no
+		moveable = yes
+		click_to_front = yes
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		iconType = {
+			name = "COX_ZT_frame"
+			spriteType = "GFX_ZT_frame"
+			position = { x = 0 y = 0 }
+			scale = 1.0
+		}
+
+		iconType = {
+			name = "COX_ZT_map_bg"
+			spriteType = "GFX_ZT_bg"
+			position = { x = 90 y = 70 }
+		}
+
+		iconType = {
+			name = "COX_ZT_route_1"
+			spriteType = "GFX_ZT_route1"
+			position = { x = 150 y = 120 }
+		}
+		iconType = {
+			name = "COX_ZT_route_2"
+			spriteType = "GFX_ZT_route2"
+			position = { x = 120 y = 140 }
+		}
+		iconType = {
+			name = "COX_ZT_route_3"
+			spriteType = "GFX_ZT_route3"
+			position = { x = 120 y = 150 }
+		}
+		iconType = {
+			name = "COX_ZT_marker"
+			spriteType = "GFX_ZT_marker"
+			position = { x = 150 y = 120 }
+		}
+
+		# 组织度：>50 显示满格，否则空格（数值另有文字）
+		iconType = {
+			name = "COX_ZT_gauge_org_full"
+			spriteType = "GFX_ZT_gauge_org_full"
+			position = { x = 405 y = 70 }
+		}
+		iconType = {
+			name = "COX_ZT_gauge_org_empty"
+			spriteType = "GFX_ZT_gauge_org_empty"
+			position = { x = 405 y = 70 }
+		}
+		instantTextBoxType = {
+			name = "COX_ZT_org_text"
+			position = { x = 405 y = 330 }
+			font = "hoi_18b"
+			text = "[?COX_ZT_org|0]"
+			maxWidth = 74
+			format = center
+		}
+
+		# 暴露值：<=10 空格，否则满格
+		iconType = {
+			name = "COX_ZT_gauge_exp_full"
+			spriteType = "GFX_ZT_gauge_exp_full"
+			position = { x = 405 y = 70 }
+		}
+		iconType = {
+			name = "COX_ZT_gauge_exp_empty"
+			spriteType = "GFX_ZT_gauge_exp_empty"
+			position = { x = 435 y = 70 }
+		}
+
+		instantTextBoxType = {
+			name = "COX_ZT_stage_text"
+			position = { x = 150 y = 30 }
+			font = "hoi_24header"
+			text = "COX_ZT_stage_name_text"
+			maxWidth = 300
+			format = center
+		}
+	}
+}
