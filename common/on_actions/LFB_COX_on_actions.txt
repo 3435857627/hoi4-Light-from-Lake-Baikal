@@ -34,6 +34,15 @@ on_actions = {
 	}
 	on_capitulation = {
 		effect = {
+			# 正统线：龙云政权垮台 -> 西南改组为南京的两个傀儡
+			if = {
+				limit = {
+					has_global_flag = LFB_ZT_route
+					NOT = { has_global_flag = LFB_ZT_southwest_fallen }
+					ROOT = { tag = YUN }
+				}
+				LFB_ZT_southwest_collapse = yes
+			}
 			if = {
 				limit = {
 					has_global_flag = LFB_IF_GAW
@@ -326,6 +335,15 @@ on_actions = {
 	}
 	on_daily_COX = {
 		effect = {
+			# 正统线兜底：龙云若被事件直接吞并（未走投降流程），这里补一次西南结算
+			if = {
+				limit = {
+					has_global_flag = LFB_ZT_route
+					NOT = { has_global_flag = LFB_ZT_southwest_fallen }
+					NOT = { country_exists = YUN }
+				}
+				LFB_ZT_southwest_collapse = yes
+			}
 			if = {
 				limit = {
 					has_global_flag = LFB_IF_COX_GAN_war

@@ -1,0 +1,14 @@
+ideas = {
+	hidden_ideas = {
+		# 正统线：让高宗武能迅速碾碎龙云（龙云败亡后由 LFB_ZT_southwest_collapse 移除）
+		LFB_ZT_gao_speedrun = {
+			modifier = {
+				army_attack_factor = 0.35
+				army_defence_factor = 0.35
+				army_org_factor = 0.25
+				planning_speed = 0.5
+				supply_consumption_factor = -0.3
+			}
+		}
+	}
+}

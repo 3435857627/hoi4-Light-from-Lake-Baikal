@@ -48,6 +48,12 @@ LFB_ZT_southwest_collapse = {
 		}
 	}
 
+	# 3) 高宗武的加速 buff 撤掉（龙云已亡）
+	if = {
+		limit = { CHI = { exists = yes } }
+		CHI = { remove_ideas = LFB_ZT_gao_speedrun }
+	}
+
 	# 3) 标记：正统线的西南已经沦陷
 	set_global_flag = LFB_ZT_southwest_fallen
 }
