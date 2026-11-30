@@ -2644,3 +2644,12 @@ GAN_GS = {
 	color = rgb { 170 62 60 }
 	color_ui = rgb { 170 62 60 }
 }
+
+YUN_XNJJ = {
+   color = rgb { 148 49 97 }
+   color_ui = rgb { 148 49 97 }
+   }
+GUX_GX = {
+   color = rgb { 148 49 97 }
+   color_ui = rgb { 148 49 97 }
+   }

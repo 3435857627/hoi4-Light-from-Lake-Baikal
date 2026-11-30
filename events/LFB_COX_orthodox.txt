@@ -5,12 +5,21 @@ country_event = {
     id = XBJ.30
     title = XBJ.30.t
     desc = XBJ.30.d
-    picture = GFX_COX_lanzhou_failed # 请换成您自己有的图片
-    is_triggered_only = yes         # 或设置触发条件
+    picture = GFX_COX_lanzhou_failed
+    is_triggered_only = yes
+    fire_only_once = yes
 
     option = {
         name = XBJ.30.a
-        
+        hidden_effect = {
+            # 正统线正式开始：西北局与西南中央接上电报，玩家视角切回新疆苏区
+            set_global_flag = LFB_ZT_route
+            COX = {
+                set_country_flag = COX_ZT_crisis
+                set_country_flag = COX_ZT_arrival_pending
+                change_tag_from = ROOT
+            }
+        }
     }
 }
 

@@ -1,0 +1,53 @@
+# 正统线：西南崩盘结算
+# 龙云败于高宗武后，西南与广西改组为南京的两个傀儡政权：
+#   YUN -> 西南绥靖公署（掌握全西南）
+#   GUX -> 广西省
+# 两者地图颜色与中华民国（CHI_JAP，rgb 148 49 97）一致。
+LFB_ZT_southwest_collapse = {
+	log = "LFB orthodox line: southwest collapse"
+
+	# 1) 结束西南与南京的战争
+	if = {
+		limit = {
+			YUN = { exists = yes }
+			CHI = { exists = yes }
+		}
+		YUN = {
+			white_peace = CHI
+			set_cosmetic_tag = YUN_XNJJ
+		}
+	}
+	if = {
+		limit = {
+			GUX = { exists = yes }
+			CHI = { exists = yes }
+		}
+		GUX = {
+			white_peace = CHI
+			set_cosmetic_tag = GUX_GX
+		}
+	}
+
+	# 2) 两个政权都成为南京的傀儡
+	if = {
+		limit = { YUN = { exists = yes NOT = { is_subject = yes } } CHI = { exists = yes } }
+		CHI = {
+			set_autonomy = {
+				target = YUN
+				autonomy_state = autonomy_puppet
+			}
+		}
+	}
+	if = {
+		limit = { GUX = { exists = yes NOT = { is_subject = yes } } CHI = { exists = yes } }
+		CHI = {
+			set_autonomy = {
+				target = GUX
+				autonomy_state = autonomy_puppet
+			}
+		}
+	}
+
+	# 3) 标记：正统线的西南已经沦陷
+	set_global_flag = LFB_ZT_southwest_fallen
+}

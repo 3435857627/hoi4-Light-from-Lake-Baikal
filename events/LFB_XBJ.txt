@@ -433,7 +433,21 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = XBJ.25.a
+		# 正统线（护国军战败）：兰州失守不等于西北局线结束，三天后由 XBJ.30 把玩家带回新疆苏区
 		if = {
+			limit = {
+				has_game_rule = {
+					rule = LFB_GAW_status
+					option = LONG_YUN_ORTHODOX
+				}
+			}
+			set_country_flag = XBJ_orthodox_handover
+			country_event = {
+				id = XBJ.30
+				days = 3
+			}
+		}
+		else_if = {
 			limit = {
 				NOT = {
 					has_game_rule = {
