@@ -17,14 +17,30 @@ country_event = {
             COX = {
                 set_country_flag = COX_ZT_crisis
                 set_country_flag = COX_ZT_arrival_pending
-                change_tag_from = ROOT
-                # 切到危机国策树
-                load_focus_tree = { tree = COX_Orthodox_Line_Start keep_completed = no }
+                change_tag_from = ROOT
             }
-            # 高宗武的西南攻势：给南京一个隐藏加速 buff，龙云败亡后移除
-            CHI = {
-                add_ideas = LFB_ZT_gao_speedrun
+            # 切国策树与后续内容放到切国之后的独立事件里执行（同一条效果内作用域会失效）
+            COX = {
+                country_event = { id = COX_ZT.15 days = 1 }
             }
+        }
+    }
+}
+
+country_event = {
+    id = COX_ZT.15
+    title = COX_ZT.15.t
+    desc = COX_ZT.15.d
+    picture = GFX_COX_lanzhou_failed
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = COX_ZT.15.a
+        hidden_effect = {
+            # 危机国策树：从护国军战败线切到「危急关头」树
+            load_focus_tree = { tree = COX_Orthodox_Line_Start keep_completed = no }
+            set_country_flag = COX_ZT_crisis_tree_loaded
         }
     }
 }

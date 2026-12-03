@@ -379,6 +379,16 @@ on_actions = {
 				}
 				LFB_ZT_roll_desert = yes
 			}
+			# 正统线：西北方面军不得下场打龙云
+			if = {
+				limit = {
+					has_global_flag = LFB_ZT_route
+					GAN = { exists = yes }
+					YUN = { exists = yes }
+					GAN = { has_war_with = YUN }
+				}
+				GAN = { white_peace = YUN }
+			}
 			# 正统线兜底：龙云若被事件直接吞并（未走投降流程），这里补一次西南结算
 			if = {
 				limit = {

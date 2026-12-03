@@ -17,6 +17,14 @@ LFB_ZT_southwest_collapse = {
 			set_cosmetic_tag = YUN_XNJJ
 		}
 	}
+	# 龙云起兵时吞并过广西，这里先放出来再做成傀儡
+	if = {
+		limit = {
+			YUN = { exists = yes }
+			NOT = { GUX = { exists = yes } }
+		}
+		YUN = { release = GUX }
+	}
 	if = {
 		limit = {
 			GUX = { exists = yes }
@@ -56,4 +64,34 @@ LFB_ZT_southwest_collapse = {
 
 	# 3) 标记：正统线的西南已经沦陷
 	set_global_flag = LFB_ZT_southwest_fallen
+}
+# 正统线：龙云起兵（与 IF 线同款逻辑：吞并广西与西康、清空国策、与南京开战）
+# 西北方面军（GAN）不得下场打龙云——这里先白和，on_daily 里还有兜底
+LFB_ZT_yunnan_rises = {
+	log = "LFB orthodox line: Long Yun rises"
+	if = {
+		limit = { YUN = { exists = yes } GUX = { exists = yes } }
+		YUN = { annex_country = { target = GUX transfer_troops = yes } }
+	}
+	if = {
+		limit = { YUN = { exists = yes } XIK = { exists = yes } }
+		YUN = { annex_country = { target = XIK transfer_troops = yes } }
+	}
+	if = {
+		limit = { YUN = { exists = yes } }
+		YUN = {
+			# 自身不要有任何内容
+			load_focus_tree = lfb_blank_focus
+			set_cosmetic_tag = YUN_NPA_Long_Yun
+			if = {
+				limit = { NOT = { has_war_with = CHI } CHI = { exists = yes } }
+				declare_war_on = { target = CHI type = annex_everything }
+			}
+		}
+	}
+	# 西北方面军不能参与对龙云的战争
+	if = {
+		limit = { GAN = { exists = yes } YUN = { exists = yes } GAN = { has_war_with = YUN } }
+		GAN = { white_peace = YUN }
+	}
 }

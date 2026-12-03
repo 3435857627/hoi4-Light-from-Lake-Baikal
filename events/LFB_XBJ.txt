@@ -442,6 +442,10 @@ country_event = {
 				}
 			}
 			set_country_flag = XBJ_orthodox_handover
+			# 龙云按 IF 线的方式起兵（并入广西、西康，清空国策），西北方面军不下场
+			LFB_ZT_yunnan_rises = yes
+			# 兰州一失守，僵持结束：西南改组为高宗武的两个傀儡
+			LFB_ZT_southwest_collapse = yes
 			country_event = {
 				id = XBJ.30
 				days = 3
