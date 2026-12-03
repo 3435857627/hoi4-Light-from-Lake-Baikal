@@ -1,14 +1,53 @@
-ideas = {
-	hidden_ideas = {
-		# 正统线：让高宗武能迅速碾碎龙云（龙云败亡后由 LFB_ZT_southwest_collapse 移除）
-		LFB_ZT_gao_speedrun = {
-			modifier = {
-				army_attack_factor = 0.35
-				army_defence_factor = 0.35
-				army_org_factor = 0.25
-				planning_speed = 0.5
-				supply_consumption_factor = -0.3
-			}
-		}
-	}
-}
+ideas = {
+	country = {
+		# 危急关头：全面动员
+		LFB_ZT_mobilization = {
+			picture = generic_army_good
+			modifier = {
+				war_support_factor = 0.1
+				conscription_factor = 0.1
+				stability_factor = -0.05
+			}
+		}
+		# 血的教训：统一的红军指挥（在全面动员基础上再加一层）
+		LFB_ZT_mobilization_upgrade = {
+			picture = generic_army_manual
+			modifier = {
+				army_org_factor = 0.05
+				army_defence_factor = 0.1
+				planning_speed = 0.1
+			}
+		}
+		# 后方：战争机器
+		LFB_ZT_home_front = {
+			picture = generic_communist_workers
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				research_speed_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+		# 西北铁壁
+		LFB_ZT_iron_wall = {
+			picture = generic_economy_military_budget_boost
+			modifier = {
+				army_defence_factor = 0.15
+				army_org_factor = 0.05
+				war_support_factor = 0.1
+			}
+		}
+	}
+
+	hidden_ideas = {
+		# 正统线：让高宗武能迅速碾碎龙云（龙云败亡后由 LFB_ZT_southwest_collapse 移除）
+		LFB_ZT_gao_speedrun = {
+			modifier = {
+				army_attack_factor = 0.35
+				army_defence_factor = 0.35
+				army_org_factor = 0.25
+				planning_speed = 0.5
+				supply_consumption_factor = -0.3
+			}
+		}
+	}
+}

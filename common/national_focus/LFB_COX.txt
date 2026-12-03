@@ -4010,7 +4010,6 @@ focus_tree = {
 
 		hidden_effect = {
 			set_country_flag = COX_ZT_changzheng_unlocked
-			country_event = { id = COX_ZT.1 days = 0 }
 		}
 
 		ai_will_do = {
@@ -4018,6 +4017,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_war_support = 0.05
+			add_ideas = LFB_ZT_mobilization
 		}
 	}
 
@@ -4037,6 +4038,9 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_war_support = 0.05
+			604 = { add_building_construction = { type = bunker level = 2 instant_build = yes } }
+			2427 = { add_building_construction = { type = bunker level = 2 instant_build = yes } }
 		}
 	}
 
@@ -4056,6 +4060,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_ideas = LFB_ZT_home_front
+			add_manpower = 30000
 		}
 	}
 
@@ -4075,6 +4081,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = infantry_weapons name = infantry_weapons }
 		}
 	}
 
@@ -4094,6 +4102,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_stability = 0.02
+			604 = { add_building_construction = { type = bunker level = 1 instant_build = yes } }
 		}
 	}
 
@@ -4113,6 +4123,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_manpower = 50000
+			add_stability = -0.03
 		}
 	}
 
@@ -4132,6 +4144,9 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_command_power = 20
+			604 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			2427 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
 	}
 
@@ -4151,6 +4166,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			army_experience = 50
+			add_ideas = LFB_ZT_mobilization_upgrade
 		}
 	}
 
@@ -4170,6 +4187,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_tech_bonus = { bonus = 0.5 uses = 1 category = engineers_tech name = engineers_tech }
+			set_country_flag = COX_ZT_guerrilla_ready
 		}
 	}
 
@@ -4189,6 +4208,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 3000 }
+			add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 200 }
 		}
 	}
 
@@ -4208,6 +4229,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_tech_bonus = { bonus = 1 uses = 1 category = industry name = industry }
+			604 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -4228,6 +4251,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_ideas = LFB_ZT_iron_wall
+			add_war_support = 0.1
 		}
 	}
 
@@ -4248,6 +4273,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_stability = -0.03
+			add_war_support = 0.05
 		}
 	}
 
@@ -4268,6 +4295,8 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = COX_ZT_hint_no_effect
+			hidden_effect = { country_event = { id = COX_ZT.1 days = 0 } }
 		}
 	}
 
@@ -4287,6 +4316,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			custom_effect_tooltip = COX_ZT_hint_no_effect
 		}
 	}
 }
