@@ -4039,8 +4039,8 @@ focus_tree = {
 
 		completion_reward = {
 			add_war_support = 0.05
-			604 = { add_building_construction = { type = bunker level = 2 instant_build = yes } }
-			2427 = { add_building_construction = { type = bunker level = 2 instant_build = yes } }
+			604 = { add_building_construction = { type = bunker level = 4 instant_build = yes } }
+			2427 = { add_building_construction = { type = bunker level = 4 instant_build = yes } }
 		}
 	}
 
@@ -4062,6 +4062,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = LFB_ZT_home_front
 			add_manpower = 30000
+			604 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -4081,7 +4082,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			army_experience = 25
+			army_experience = 40
 			add_tech_bonus = { bonus = 0.5 uses = 1 category = infantry_weapons name = infantry_weapons }
 		}
 	}
@@ -4103,7 +4104,8 @@ focus_tree = {
 
 		completion_reward = {
 			add_stability = 0.02
-			604 = { add_building_construction = { type = bunker level = 1 instant_build = yes } }
+			604 = { add_building_construction = { type = bunker level = 3 instant_build = yes } }
+			2427 = { add_building_construction = { type = bunker level = 2 instant_build = yes } }
 		}
 	}
 
@@ -4123,7 +4125,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_manpower = 50000
+			add_manpower = 90000
 			add_stability = -0.03
 		}
 	}
@@ -4144,9 +4146,9 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_command_power = 20
-			604 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			2427 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_command_power = 30
+			604 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+			2427 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
 		}
 	}
 
@@ -4208,8 +4210,9 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 3000 }
-			add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 200 }
+			add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 6000 }
+			add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 400 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 }
 		}
 	}
 
@@ -4230,7 +4233,9 @@ focus_tree = {
 
 		completion_reward = {
 			add_tech_bonus = { bonus = 1 uses = 1 category = industry name = industry }
-			604 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			604 = { add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			604 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			if = { limit = { has_variable = LFB_ZT_gears } add_to_variable = { LFB_ZT_gears = 2 } else = { set_variable = { LFB_ZT_gears = 2 } } }
 		}
 	}
 
@@ -4253,6 +4258,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = LFB_ZT_iron_wall
 			add_war_support = 0.1
+			604 = { add_building_construction = { type = bunker level = 3 instant_build = yes } }
 		}
 	}
 
@@ -4275,6 +4281,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = -0.03
 			add_war_support = 0.05
+			604 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 
