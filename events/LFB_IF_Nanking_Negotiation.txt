@@ -654,6 +654,23 @@ country_event = {
 				}
 				country_event = { id = LFBUG.10 days = 1 }
 			}
+			else = {
+				# 兜底（死区）：双方都没过线时，由「相对更不配合」的一方决定走哪条失败线
+				# 缺口 = 门槛 − 实际值（CPC 门槛 3、KMT 门槛 4）；谁缺口大谁就是「较差一方」
+				set_temp_variable = { temp_NN_cpc_gap = 3 }
+				subtract_from_temp_variable = { temp_NN_cpc_gap = COX_NN_CPC_willing }
+				set_temp_variable = { temp_NN_kmt_gap = 4 }
+				subtract_from_temp_variable = { temp_NN_kmt_gap = COX_NN_KMT_willing }
+				if = {
+					limit = { check_variable = { temp_NN_kmt_gap >= temp_NN_cpc_gap } }
+					# KMT 更不配合 -> 「不识好歹」线
+					country_event = { id = LFBUG.101 days = 1 }
+				}
+				else = {
+					# CPC 更不配合 -> 「欺人太甚」线
+					country_event = { id = LFBUG.201 days = 1 }
+				}
+			}
 		}
 	}
 }
