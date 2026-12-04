@@ -335,9 +335,24 @@ on_actions = {
 	}
 	on_daily_COX = {
 		effect = {
+			# 兼容旧存档中的长征：保留阶段和携带物资，只补上入口和国策树切换。
+			if = {
+				limit = {
+					has_focus_tree = COX_Orthodox_Line_Start
+					OR = {
+						has_country_flag = COX_ZT_changzheng_active
+						has_country_flag = COX_ZT_changzheng_done
+					}
+				}
+				LFB_ZT_hide_crisis_tree = yes
+			}
 			# 正统线：再次长征的阶段推进（30 / 105 / 150 天）
 			if = {
 				limit = { has_country_flag = COX_ZT_changzheng_active }
+				if = {
+					limit = { NOT = { is_in_array = { array = TNO_active_conflicts value = token:GC_LFB_Changzheng } } }
+					LFB_ZT_register_global_conflict = yes
+				}
 				add_to_variable = { COX_ZT_day = 1 }
 				if = {
 					limit = { check_variable = { COX_ZT_stage = 1 } check_variable = { COX_ZT_day = 30 } }

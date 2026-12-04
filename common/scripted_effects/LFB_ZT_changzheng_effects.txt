@@ -7,21 +7,81 @@
 #   COX_ZT_stage 1 准备 / 2 敌后行军 / 3 青甘跋涉
 
 LFB_ZT_start_changzheng = {
-	clr_country_flag = COX_ZT_changzheng_active
-	set_country_flag = COX_ZT_changzheng_active
-	set_country_flag = COX_ZT_carry_core
-	set_variable = { COX_ZT_org = 100 }
-	set_variable = { COX_ZT_exp = 0 }
-	set_variable = { COX_ZT_carry_count = 1 }
-	set_variable = { COX_ZT_lost = 0 }
-	set_variable = { COX_ZT_red = 3 }
-	set_variable = { COX_ZT_day = 0 }
-	set_variable = { COX_ZT_stage = 1 }
+	if = {
+		limit = {
+			tag = COX
+			NOT = { has_country_flag = COX_ZT_changzheng_active }
+			NOT = { has_country_flag = COX_ZT_changzheng_done }
+		}
+		set_country_flag = COX_ZT_evacuation_decided
+		set_country_flag = COX_ZT_changzheng_active
+		set_country_flag = COX_ZT_carry_core
+		set_variable = { COX_ZT_org = 100 }
+		set_variable = { COX_ZT_exp = 0 }
+		set_variable = { COX_ZT_carry_count = 1 }
+		set_variable = { COX_ZT_lost = 0 }
+		set_variable = { COX_ZT_red = 3 }
+		set_variable = { COX_ZT_day = 0 }
+		set_variable = { COX_ZT_stage = 1 }
+		LFB_ZT_hide_crisis_tree = yes
+		LFB_ZT_register_global_conflict = yes
+	}
+}
+
+LFB_ZT_hide_crisis_tree = {
+	if = {
+		limit = { has_focus_tree = COX_Orthodox_Line_Start }
+		load_focus_tree = lfb_blank_focus
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# 接入 TNO 全球冲突页，使用本地撤离决议作为右栏。
+LFB_ZT_register_global_conflict = {
+	if = {
+		limit = { NOT = { has_variable = COX_ZT_gui_selection } }
+		set_variable = { COX_ZT_gui_selection = 0 }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { array = TNO_BoP_Tabs value = token:BoP_Tab_GlobalConflicts } } }
+		set_temp_variable = { TabName = token:BoP_Tab_GlobalConflicts }
+		TNO_BoP_AddTab = yes
+		set_country_flag = COX_ZT_owns_global_conflicts_tab
+	}
+	add_to_array = { TNO_active_conflicts = token:GC_LFB_Changzheng }
+	set_variable = { selected_conflict_id = token:GC_LFB_Changzheng }
+	clear_array = world_conflict_guis
+	add_to_array = { world_conflict_guis = selected_conflict_id }
+	set_variable = { TNO_fopo_selected_front = 1 }
+}
+
+LFB_ZT_unregister_global_conflict = {
+	remove_from_array = { array = TNO_active_conflicts value = token:GC_LFB_Changzheng }
+	if = {
+		limit = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
+		set_variable = { selected_conflict_id = -1 }
+		clear_array = world_conflict_guis
+		if = {
+			limit = { check_variable = { TNO_active_conflicts^num > 0 } }
+			set_variable = { selected_conflict_id = TNO_active_conflicts^0 }
+			add_to_array = { world_conflict_guis = selected_conflict_id }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_owns_global_conflicts_tab
+			check_variable = { TNO_active_conflicts^num = 0 }
+		}
+		set_temp_variable = { TabName = token:BoP_Tab_GlobalConflicts }
+		TNO_BoP_RemoveTab = yes
+	}
+	clr_country_flag = COX_ZT_owns_global_conflicts_tab
 }
 
 # 每次判定：组织度 -= (事件降低值 + 暴露值)，不低于 0
 LFB_ZT_org_hit = {
-	add_to_variable = { COX_ZT_org = event_loss_value }
+	subtract_from_variable = { COX_ZT_org = event_loss_value }
+	subtract_from_variable = { COX_ZT_org = COX_ZT_exp }
 	clamp_variable = { var = COX_ZT_org min = 0 max = 100 }
 }
 
@@ -70,6 +130,7 @@ LFB_ZT_finish_changzheng = {
 	}
 	clr_country_flag = COX_ZT_changzheng_active
 	set_country_flag = COX_ZT_changzheng_done
+	LFB_ZT_unregister_global_conflict = yes
 	LFB_ZT_arrival_rewards = yes
 }
 

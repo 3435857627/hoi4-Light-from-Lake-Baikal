@@ -4,33 +4,69 @@ scripted_gui = {
 		window_name = "COX_ZT_GUI"
 
 		visible = {
+			tag = COX
 			has_country_flag = COX_ZT_changzheng_active
+			NOT = { has_country_flag = COX_ZT_gui_closed }
 		}
 
 		triggers = {
-			# 阶段路线：1 准备 / 2 敌后行军 / 3 青甘跋涉
-			COX_ZT_route_1_visible = {
-				check_variable = { COX_ZT_stage = 1 }
+			COX_ZT_map_bg_visible = {
+				set_temp_variable = { COX_ZT_east_route_frame = 1 }
+				set_temp_variable = { COX_ZT_west_route_frame = 1 }
+				if = {
+					limit = { check_variable = { COX_ZT_stage = 2 } }
+					set_temp_variable = { COX_ZT_west_route_frame = 2 }
+				}
+				else_if = {
+					limit = { check_variable = { COX_ZT_stage = 3 } }
+					set_temp_variable = { COX_ZT_east_route_frame = 2 }
+				}
 			}
-			COX_ZT_route_2_visible = {
-				check_variable = { COX_ZT_stage = 2 }
+			COX_ZT_gauge_exp_visible = {
+				# 六项可选队伍的暴露值合计为 23。
+				set_temp_variable = { COX_ZT_exp_fill = COX_ZT_exp }
+				multiply_temp_variable = { COX_ZT_exp_fill = 100 }
+				divide_temp_variable = { COX_ZT_exp_fill = 23 }
+				clamp_temp_variable = { var = COX_ZT_exp_fill min = 0 max = 100 }
 			}
-			COX_ZT_route_3_visible = {
-				check_variable = { COX_ZT_stage = 3 }
-			}
-			# 组织度与暴露值：用满/空两张图粗粒度表现
-			COX_ZT_gauge_org_full_visible = {
-				check_variable = { COX_ZT_org > 50 }
-			}
-			COX_ZT_gauge_org_empty_visible = {
-				NOT = { check_variable = { COX_ZT_org > 50 } }
-			}
-			COX_ZT_gauge_exp_full_visible = {
-				check_variable = { COX_ZT_exp > 10 }
-			}
-			COX_ZT_gauge_exp_empty_visible = {
-				NOT = { check_variable = { COX_ZT_exp > 10 } }
-			}
+		}
+
+		properties = {
+			COX_ZT_route_1 = { frame = COX_ZT_east_route_frame }
+			COX_ZT_route_2 = { frame = COX_ZT_east_route_frame }
+			COX_ZT_route_2_locations = { frame = COX_ZT_east_route_frame }
+			COX_ZT_route_3 = { frame = COX_ZT_west_route_frame }
+			COX_ZT_gauge_exp = { frame = COX_ZT_exp_fill }
+			COX_ZT_gauge_org = { frame = COX_ZT_org }
+			COX_ZT_carried_pic = { image = "GFX_ZT_pic_[?COX_ZT_gui_selection|0]" }
+		}
+
+		effects = {
+			COX_ZT_close_click = { set_country_flag = COX_ZT_gui_closed }
+			COX_ZT_select_core_click = { set_variable = { COX_ZT_gui_selection = 0 } }
+			COX_ZT_select_xnld_click = { set_variable = { COX_ZT_gui_selection = 1 } }
+			COX_ZT_select_yichan_click = { set_variable = { COX_ZT_gui_selection = 2 } }
+			COX_ZT_select_wenwu_click = { set_variable = { COX_ZT_gui_selection = 3 } }
+			COX_ZT_select_laosu_click = { set_variable = { COX_ZT_gui_selection = 4 } }
+			COX_ZT_select_yiyuan_click = { set_variable = { COX_ZT_gui_selection = 5 } }
+			COX_ZT_select_redarmy_click = { set_variable = { COX_ZT_gui_selection = 6 } }
+		}
+	}
+
+	COX_ZT_global_conflict = {
+		context_type = player_context
+		parent_window_name = powerbalanceview
+		window_name = "COX_ZT_global_conflict"
+
+		visible = {
+			tag = COX
+			has_country_flag = COX_ZT_changzheng_active
+			check_variable = { TNO_BoP_SelectedTab = token:BoP_Tab_GlobalConflicts }
+			check_variable = { selected_conflict_id = token:GC_LFB_Changzheng }
+		}
+
+		effects = {
+			COX_ZT_global_conflict_open_click = { clr_country_flag = COX_ZT_gui_closed }
 		}
 	}
 }

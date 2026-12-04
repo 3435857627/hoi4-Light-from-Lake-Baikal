@@ -4303,7 +4303,10 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = COX_ZT_hint_no_effect
-			hidden_effect = { country_event = { id = COX_ZT.1 days = 0 } }
+			hidden_effect = {
+				LFB_ZT_start_changzheng = yes
+				country_event = COX_ZT.1
+			}
 		}
 	}
 

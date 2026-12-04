@@ -1,0 +1,3 @@
+BoP_Decisions_COX = {
+	decision_category = COX_ZT_changzheng
+}

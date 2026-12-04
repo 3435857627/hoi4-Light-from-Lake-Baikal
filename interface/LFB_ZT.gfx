@@ -28,35 +28,39 @@ spriteTypes = {
 		name = "GFX_ZT_redarmy"
 		texturefile = "gfx/scripted_gui/COX_ZT/红军主力图标.png"
 	}
-	# 大图（携带物资介绍用）
+	# 详情图，编号与 COX_ZT_gui_selection 一致。
 	spriteType = {
-		name = "GFX_ZT_pic_xnld"
+		name = "GFX_ZT_pic_0"
+		texturefile = "gfx/scripted_gui/COX_ZT/撤离核心.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_1"
 		texturefile = "gfx/scripted_gui/COX_ZT/西南联大.png"
 	}
 	spriteType = {
-		name = "GFX_ZT_pic_yichan"
-		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产.png"
-	}
-	spriteType = {
-		name = "GFX_ZT_pic_wenwu"
+		name = "GFX_ZT_pic_2"
 		texturefile = "gfx/scripted_gui/COX_ZT/文物.png"
 	}
 	spriteType = {
-		name = "GFX_ZT_pic_laosu"
+		name = "GFX_ZT_pic_3"
+		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_pic_4"
 		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人.png"
 	}
 	spriteType = {
-		name = "GFX_ZT_pic_yiyuan"
+		name = "GFX_ZT_pic_5"
 		texturefile = "gfx/scripted_gui/COX_ZT/卫生队.png"
 	}
 	spriteType = {
-		name = "GFX_ZT_pic_redarmy"
+		name = "GFX_ZT_pic_6"
 		texturefile = "gfx/scripted_gui/COX_ZT/红军主力.png"
 	}
 	# 面板与仪表
 	spriteType = {
-		name = "GFX_ZT_frame"
-		texturefile = "gfx/scripted_gui/COX_ZT/框架2.png"
+		name = "GFX_ZT_panel_background"
+		texturefile = "gfx/scripted_gui/COX_ZT/面板底色.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_outer"
@@ -69,37 +73,42 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ZT_route1"
 		texturefile = "gfx/scripted_gui/COX_ZT/路线1.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_route2"
 		texturefile = "gfx/scripted_gui/COX_ZT/路线2.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_route2_loc"
 		texturefile = "gfx/scripted_gui/COX_ZT/路线2地点.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_route3"
 		texturefile = "gfx/scripted_gui/COX_ZT/路线3.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_marker"
 		texturefile = "gfx/scripted_gui/COX_ZT/地点.png"
+		noOfFrames = 2
 	}
-	spriteType = {
-		name = "GFX_ZT_gauge_exp_full"
-		texturefile = "gfx/scripted_gui/COX_ZT/暴露值（满）.png"
+	progressbartype = {
+		name = "GFX_ZT_gauge_exp"
+		textureFile1 = "gfx/scripted_gui/COX_ZT/暴露值（满）.png"
+		textureFile2 = "gfx/scripted_gui/COX_ZT/暴露值（空）.png"
+		size = { x = 74 y = 254 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = no
 	}
-	spriteType = {
-		name = "GFX_ZT_gauge_exp_empty"
-		texturefile = "gfx/scripted_gui/COX_ZT/暴露值（空）.png"
-	}
-	spriteType = {
-		name = "GFX_ZT_gauge_org_full"
-		texturefile = "gfx/scripted_gui/COX_ZT/组织度（满）.png"
-	}
-	spriteType = {
-		name = "GFX_ZT_gauge_org_empty"
-		texturefile = "gfx/scripted_gui/COX_ZT/组织度（空）.png"
+	progressbartype = {
+		name = "GFX_ZT_gauge_org"
+		textureFile1 = "gfx/scripted_gui/COX_ZT/组织度（满）.png"
+		textureFile2 = "gfx/scripted_gui/COX_ZT/组织度（空）.png"
+		size = { x = 74 y = 254 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = no
 	}
 }

@@ -54,10 +54,8 @@ country_event = {
 
     option = {
         name = COX_ZT.1.a
-        hidden_effect = {
-            set_country_flag = COX_ZT_evacuation_decided
-            LFB_ZT_start_changzheng = yes
-        }
+        # 兼容更新前已经弹出该事件、但尚未确认的存档。
+        hidden_effect = { LFB_ZT_start_changzheng = yes }
     }
 }
 

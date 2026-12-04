@@ -1,48 +1,62 @@
 defined_text = {
 	name = COX_ZT_stage_name_text
 	text = {
-		trigger = { check_variable = { COX_ZT_stage = 1 } }
-		localization_key = "COX_ZT_stage_name_1"
-	}
-	text = {
 		trigger = { check_variable = { COX_ZT_stage = 2 } }
-		localization_key = "COX_ZT_stage_name_2"
+		localization_key = COX_ZT_stage_name_2
 	}
 	text = {
 		trigger = { check_variable = { COX_ZT_stage = 3 } }
-		localization_key = "COX_ZT_stage_name_3"
+		localization_key = COX_ZT_stage_name_3
 	}
+	text = { localization_key = COX_ZT_stage_name_1 }
 }
 
+defined_text = {
+	name = COX_ZT_gui_GetTitle
+	text = { localization_key = "COX_ZT_gui_title_[?COX_ZT_gui_selection|0]" }
+}
 
 defined_text = {
-	name = COX_ZT_carried_summary
+	name = COX_ZT_gui_GetDescription
+	text = { localization_key = "COX_ZT_gui_desc_[?COX_ZT_gui_selection|0]" }
+}
+
+defined_text = {
+	name = COX_ZT_gui_GetItemStatus
 	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 1 } }
-		localization_key = "COX_ZT_carried_1"
+		trigger = { check_variable = { COX_ZT_gui_selection = 0 } }
+		localization_key = COX_ZT_gui_core_status
 	}
 	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 2 } }
-		localization_key = "COX_ZT_carried_2"
+		trigger = {
+			OR = {
+				AND = {
+					check_variable = { COX_ZT_gui_selection = 1 }
+					has_country_flag = COX_ZT_carry_xnld
+				}
+				AND = {
+					check_variable = { COX_ZT_gui_selection = 2 }
+					has_country_flag = COX_ZT_carry_yichan
+				}
+				AND = {
+					check_variable = { COX_ZT_gui_selection = 3 }
+					has_country_flag = COX_ZT_carry_wenwu
+				}
+				AND = {
+					check_variable = { COX_ZT_gui_selection = 4 }
+					has_country_flag = COX_ZT_carry_laosu
+				}
+				AND = {
+					check_variable = { COX_ZT_gui_selection = 5 }
+					has_country_flag = COX_ZT_carry_yiyuan
+				}
+				AND = {
+					check_variable = { COX_ZT_gui_selection = 6 }
+					has_country_flag = COX_ZT_carry_redarmy
+				}
+			}
+		}
+		localization_key = COX_ZT_gui_item_selected
 	}
-	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 3 } }
-		localization_key = "COX_ZT_carried_3"
-	}
-	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 4 } }
-		localization_key = "COX_ZT_carried_4"
-	}
-	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 5 } }
-		localization_key = "COX_ZT_carried_5"
-	}
-	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 6 } }
-		localization_key = "COX_ZT_carried_6"
-	}
-	text = {
-		trigger = { check_variable = { COX_ZT_carry_count = 7 } }
-		localization_key = "COX_ZT_carried_7"
-	}
+	text = { localization_key = COX_ZT_gui_item_unselected }
 }
