@@ -1,5 +1,5 @@
 spriteTypes = {
-	# 图标（决议用）
+	# 物资图标的两帧分别为彩色和灰色。
 	spriteType = {
 		name = "GFX_ZT_core"
 		texturefile = "gfx/scripted_gui/COX_ZT/介绍.png"
@@ -7,26 +7,41 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ZT_xnld"
 		texturefile = "gfx/scripted_gui/COX_ZT/西南联大图标.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_yichan"
 		texturefile = "gfx/scripted_gui/COX_ZT/文物-图标.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_wenwu"
 		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产图标.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_laosu"
 		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人图标.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_yiyuan"
 		texturefile = "gfx/scripted_gui/COX_ZT/医院图标.png"
+		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_redarmy"
 		texturefile = "gfx/scripted_gui/COX_ZT/红军主力图标.png"
+		noOfFrames = 2
+	}
+	# 决议图标使用 36×36，给标题留下空间。
+	spriteType = {
+		name = "GFX_ZT_decision_laosu"
+		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人决议图标.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_decision_redarmy"
+		texturefile = "gfx/scripted_gui/COX_ZT/红军主力决议图标.png"
 	}
 	# 详情图，编号与 COX_ZT_gui_selection 一致。
 	spriteType = {
@@ -95,20 +110,22 @@ spriteTypes = {
 		texturefile = "gfx/scripted_gui/COX_ZT/地点.png"
 		noOfFrames = 2
 	}
-	progressbartype = {
+	spriteType = {
 		name = "GFX_ZT_gauge_exp"
-		textureFile1 = "gfx/scripted_gui/COX_ZT/暴露值（满）.png"
-		textureFile2 = "gfx/scripted_gui/COX_ZT/暴露值（空）.png"
-		size = { x = 74 y = 254 }
-		effectFile = "gfx/FX/progress.lua"
-		horizontal = no
+		texturefile = "gfx/scripted_gui/COX_ZT/暴露值仪表.png"
+		noOfFrames = 24
 	}
-	progressbartype = {
+	spriteType = {
 		name = "GFX_ZT_gauge_org"
-		textureFile1 = "gfx/scripted_gui/COX_ZT/组织度（满）.png"
-		textureFile2 = "gfx/scripted_gui/COX_ZT/组织度（空）.png"
-		size = { x = 74 y = 254 }
-		effectFile = "gfx/FX/progress.lua"
-		horizontal = no
+		texturefile = "gfx/scripted_gui/COX_ZT/组织度仪表.png"
+		noOfFrames = 51
+	}
+	spriteType = {
+		name = "GFX_ZT_global_conflict_map"
+		texturefile = "gfx/scripted_gui/COX_ZT/全球冲突地图.png"
+	}
+	spriteType = {
+		name = "GFX_ZT_global_conflict_icon"
+		texturefile = "gfx/scripted_gui/COX_ZT/全球冲突图标.png"
 	}
 }

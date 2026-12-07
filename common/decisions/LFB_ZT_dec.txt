@@ -75,7 +75,7 @@ COX_ZT_changzheng = {
 	}
 
 	COX_ZT_carry_laosu = {
-		icon = GFX_ZT_laosu
+		icon = GFX_ZT_decision_laosu
 		visible = {
 			has_country_flag = COX_ZT_changzheng_active
 			check_variable = { COX_ZT_stage = 1 }
@@ -111,7 +111,7 @@ COX_ZT_changzheng = {
 	}
 
 	COX_ZT_carry_redarmy = {
-		icon = GFX_ZT_redarmy
+		icon = GFX_ZT_decision_redarmy
 		visible = {
 			has_country_flag = COX_ZT_changzheng_active
 			check_variable = { COX_ZT_stage = 1 }
@@ -192,7 +192,7 @@ COX_ZT_changzheng = {
 	}
 
 	COX_ZT_drop_laosu = {
-		icon = GFX_ZT_laosu
+		icon = GFX_ZT_decision_laosu
 		visible = {
 			has_country_flag = COX_ZT_changzheng_active
 			check_variable = { COX_ZT_stage = 1 }
@@ -230,7 +230,7 @@ COX_ZT_changzheng = {
 	}
 
 	COX_ZT_drop_redarmy = {
-		icon = GFX_ZT_redarmy
+		icon = GFX_ZT_decision_redarmy
 		visible = {
 			has_country_flag = COX_ZT_changzheng_active
 			check_variable = { COX_ZT_stage = 1 }

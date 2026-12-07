@@ -23,11 +23,60 @@ scripted_gui = {
 				}
 			}
 			COX_ZT_gauge_exp_visible = {
-				# 六项可选队伍的暴露值合计为 23。
-				set_temp_variable = { COX_ZT_exp_fill = COX_ZT_exp }
-				multiply_temp_variable = { COX_ZT_exp_fill = 100 }
-				divide_temp_variable = { COX_ZT_exp_fill = 23 }
-				clamp_temp_variable = { var = COX_ZT_exp_fill min = 0 max = 100 }
+				# 暴露值 0–23 对应第 1–24 帧。
+				set_temp_variable = { COX_ZT_exp_frame = COX_ZT_exp }
+				clamp_temp_variable = { var = COX_ZT_exp_frame min = 0 max = 23 }
+				add_to_temp_variable = { COX_ZT_exp_frame = 1 }
+			}
+			COX_ZT_gauge_org_visible = {
+				# 组织度 0–100 每两点一帧，底部数字仍显示原值。
+				set_temp_variable = { COX_ZT_org_frame = COX_ZT_org }
+				clamp_temp_variable = { var = COX_ZT_org_frame min = 0 max = 100 }
+				divide_temp_variable = { COX_ZT_org_frame = 2 }
+				round_temp_variable = COX_ZT_org_frame
+				add_to_temp_variable = { COX_ZT_org_frame = 1 }
+			}
+			COX_ZT_select_xnld_visible = {
+				set_temp_variable = { COX_ZT_xnld_frame = 2 }
+				if = {
+					limit = { has_country_flag = COX_ZT_carry_xnld }
+					set_temp_variable = { COX_ZT_xnld_frame = 1 }
+				}
+			}
+			COX_ZT_select_yichan_visible = {
+				set_temp_variable = { COX_ZT_yichan_frame = 2 }
+				if = {
+					limit = { has_country_flag = COX_ZT_carry_yichan }
+					set_temp_variable = { COX_ZT_yichan_frame = 1 }
+				}
+			}
+			COX_ZT_select_wenwu_visible = {
+				set_temp_variable = { COX_ZT_wenwu_frame = 2 }
+				if = {
+					limit = { has_country_flag = COX_ZT_carry_wenwu }
+					set_temp_variable = { COX_ZT_wenwu_frame = 1 }
+				}
+			}
+			COX_ZT_select_laosu_visible = {
+				set_temp_variable = { COX_ZT_laosu_frame = 2 }
+				if = {
+					limit = { has_country_flag = COX_ZT_carry_laosu }
+					set_temp_variable = { COX_ZT_laosu_frame = 1 }
+				}
+			}
+			COX_ZT_select_yiyuan_visible = {
+				set_temp_variable = { COX_ZT_yiyuan_frame = 2 }
+				if = {
+					limit = { has_country_flag = COX_ZT_carry_yiyuan }
+					set_temp_variable = { COX_ZT_yiyuan_frame = 1 }
+				}
+			}
+			COX_ZT_select_redarmy_visible = {
+				set_temp_variable = { COX_ZT_redarmy_frame = 2 }
+				if = {
+					limit = { has_country_flag = COX_ZT_carry_redarmy }
+					set_temp_variable = { COX_ZT_redarmy_frame = 1 }
+				}
 			}
 		}
 
@@ -36,9 +85,15 @@ scripted_gui = {
 			COX_ZT_route_2 = { frame = COX_ZT_east_route_frame }
 			COX_ZT_route_2_locations = { frame = COX_ZT_east_route_frame }
 			COX_ZT_route_3 = { frame = COX_ZT_west_route_frame }
-			COX_ZT_gauge_exp = { frame = COX_ZT_exp_fill }
-			COX_ZT_gauge_org = { frame = COX_ZT_org }
-			COX_ZT_carried_pic = { image = "GFX_ZT_pic_[?COX_ZT_gui_selection|0]" }
+			COX_ZT_gauge_exp = { frame = COX_ZT_exp_frame }
+			COX_ZT_gauge_org = { frame = COX_ZT_org_frame }
+			COX_ZT_select_xnld = { frame = COX_ZT_xnld_frame }
+			COX_ZT_select_yichan = { frame = COX_ZT_yichan_frame }
+			COX_ZT_select_wenwu = { frame = COX_ZT_wenwu_frame }
+			COX_ZT_select_laosu = { frame = COX_ZT_laosu_frame }
+			COX_ZT_select_yiyuan = { frame = COX_ZT_yiyuan_frame }
+			COX_ZT_select_redarmy = { frame = COX_ZT_redarmy_frame }
+			COX_ZT_carried_pic = { image = "[COX_ZT_gui_GetPicture]" }
 		}
 
 		effects = {
@@ -67,6 +122,7 @@ scripted_gui = {
 
 		effects = {
 			COX_ZT_global_conflict_open_click = { clr_country_flag = COX_ZT_gui_closed }
+			COX_ZT_global_conflict_map_info_click = { clr_country_flag = COX_ZT_gui_closed }
 		}
 	}
 }
