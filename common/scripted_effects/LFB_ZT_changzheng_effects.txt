@@ -36,6 +36,108 @@ LFB_ZT_hide_crisis_tree = {
 	}
 }
 
+# 两段行军都在最后一次遭遇结算后才切换。等待时天数停在阶段末。
+LFB_ZT_advance_changzheng = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					check_variable = { COX_ZT_stage = 1 }
+					check_variable = { COX_ZT_day < 30 }
+				}
+				AND = {
+					check_variable = { COX_ZT_stage = 2 }
+					check_variable = { COX_ZT_day < 105 }
+				}
+				AND = {
+					check_variable = { COX_ZT_stage = 3 }
+					check_variable = { COX_ZT_day < 150 }
+				}
+			}
+		}
+		add_to_variable = { COX_ZT_day = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { COX_ZT_stage = 1 }
+			NOT = { check_variable = { COX_ZT_day < 30 } }
+		}
+		set_variable = { COX_ZT_stage = 2 }
+		country_event = COX_ZT.2
+	}
+	else_if = {
+		limit = {
+			check_variable = { COX_ZT_stage = 2 }
+			NOT = { has_country_flag = COX_ZT_march_event_open }
+		}
+		if = {
+			limit = { NOT = { check_variable = { COX_ZT_day < 105 } } }
+			if = {
+				# 旧存档可能已触发过某个一次性事件，改用可重复的遭遇补上本轮。
+				limit = { has_country_flag = COX_ZT_boundary_event_pending }
+				country_event = COX_ZT.10
+			}
+			else = {
+				set_country_flag = COX_ZT_boundary_event_pending
+				LFB_ZT_roll_ambush = yes
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { COX_ZT_day = 45 }
+					check_variable = { COX_ZT_day = 60 }
+					check_variable = { COX_ZT_day = 75 }
+					check_variable = { COX_ZT_day = 90 }
+				}
+			}
+			LFB_ZT_roll_ambush = yes
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { COX_ZT_stage = 3 }
+			NOT = { has_country_flag = COX_ZT_march_event_open }
+			NOT = { has_country_flag = COX_ZT_arrival_report_pending }
+		}
+		if = {
+			limit = { NOT = { check_variable = { COX_ZT_day < 150 } } }
+			set_country_flag = COX_ZT_boundary_event_pending
+			LFB_ZT_roll_desert = yes
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { COX_ZT_day = 120 }
+					check_variable = { COX_ZT_day = 135 }
+				}
+			}
+			LFB_ZT_roll_desert = yes
+		}
+	}
+}
+
+LFB_ZT_resolve_march_event = {
+	clr_country_flag = COX_ZT_march_event_open
+	if = {
+		limit = {
+			has_country_flag = COX_ZT_changzheng_active
+			has_country_flag = COX_ZT_boundary_event_pending
+		}
+		clr_country_flag = COX_ZT_boundary_event_pending
+		if = {
+			limit = { check_variable = { COX_ZT_stage = 2 } }
+			set_variable = { COX_ZT_stage = 3 }
+			LFB_ZT_settle_phase1 = yes
+		}
+		else_if = {
+			limit = { check_variable = { COX_ZT_stage = 3 } }
+			set_country_flag = COX_ZT_arrival_report_pending
+			country_event = COX_ZT.16
+		}
+	}
+}
+
 # 接入 TNO 全球冲突页，使用本地撤离决议作为右栏。
 LFB_ZT_register_global_conflict = {
 	if = {
@@ -117,7 +219,7 @@ LFB_ZT_settle_phase1 = {
 	set_variable = { COX_ZT_org = 100 }
 }
 
-# 青甘跋涉结束（第 150 天）结算并发放抵达奖励
+# 确认抵达后结算并移除全球冲突条目。
 LFB_ZT_finish_changzheng = {
 	log = "LFB ZT: finish"
 	if = {
@@ -129,6 +231,7 @@ LFB_ZT_finish_changzheng = {
 		add_to_variable = { COX_ZT_lost = 1 }
 	}
 	clr_country_flag = COX_ZT_changzheng_active
+	clr_country_flag = COX_ZT_arrival_report_pending
 	set_country_flag = COX_ZT_changzheng_done
 	LFB_ZT_unregister_global_conflict = yes
 	LFB_ZT_arrival_rewards = yes
@@ -195,22 +298,34 @@ LFB_ZT_arrival_rewards = {
 # 行军阶段每 15 天掷一次事件（敌后行军 / 青甘跋涉 两套池子）
 LFB_ZT_roll_ambush = {
 	random_list = {
-		1.0 = { country_event = { id = COX_ZT.3 days = 0 } }
-		1.0 = { country_event = { id = COX_ZT.4 days = 0 } }
-		1.0 = { country_event = { id = COX_ZT.5 days = 0 } }
-		0.5 = { country_event = { id = COX_ZT.6 days = 0 } }
-		0.5 = { country_event = { id = COX_ZT.7 days = 0 } }
-		1.0 = { country_event = { id = COX_ZT.8 days = 0 } }
-		0.25 = { country_event = { id = COX_ZT.9 days = 0 } }
-		1.5 = { country_event = { id = COX_ZT.10 days = 0 } }
+		4 = {
+			modifier = { factor = 0 has_country_flag = COX_ZT_march_bombing_seen }
+			country_event = COX_ZT.3
+		}
+		4 = { country_event = COX_ZT.4 }
+		4 = {
+			modifier = { factor = 0 has_country_flag = COX_ZT_march_bandits_seen }
+			country_event = COX_ZT.5
+		}
+		2 = {
+			modifier = { factor = 0 has_country_flag = COX_ZT_march_main_force_seen }
+			country_event = COX_ZT.6
+		}
+		2 = {
+			modifier = { factor = 0 has_country_flag = COX_ZT_march_refugees_seen }
+			country_event = COX_ZT.7
+		}
+		4 = { country_event = COX_ZT.8 }
+		1 = { country_event = COX_ZT.9 }
+		6 = { country_event = COX_ZT.10 }
 	}
 }
 
 LFB_ZT_roll_desert = {
 	random_list = {
-		1.5 = { country_event = { id = COX_ZT.11 days = 0 } }
-		1.0 = { country_event = { id = COX_ZT.12 days = 0 } }
-		1.0 = { country_event = { id = COX_ZT.13 days = 0 } }
-		0.25 = { country_event = { id = COX_ZT.14 days = 0 } }
+		6 = { country_event = COX_ZT.11 }
+		4 = { country_event = COX_ZT.12 }
+		4 = { country_event = COX_ZT.13 }
+		1 = { country_event = COX_ZT.14 }
 	}
 }

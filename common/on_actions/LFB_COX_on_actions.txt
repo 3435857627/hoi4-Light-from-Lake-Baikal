@@ -346,53 +346,14 @@ on_actions = {
 				}
 				LFB_ZT_hide_crisis_tree = yes
 			}
-			# 正统线：再次长征的阶段推进（30 / 105 / 150 天）
+			# 正统线：再次长征的阶段推进
 			if = {
 				limit = { has_country_flag = COX_ZT_changzheng_active }
 				if = {
 					limit = { NOT = { is_in_array = { array = TNO_active_conflicts value = token:GC_LFB_Changzheng } } }
 					LFB_ZT_register_global_conflict = yes
 				}
-				add_to_variable = { COX_ZT_day = 1 }
-				if = {
-					limit = { check_variable = { COX_ZT_stage = 1 } check_variable = { COX_ZT_day = 30 } }
-					set_variable = { COX_ZT_stage = 2 }
-					country_event = { id = COX_ZT.2 days = 0 }
-				}
-				if = {
-					limit = { check_variable = { COX_ZT_stage = 2 } check_variable = { COX_ZT_day = 105 } }
-					set_variable = { COX_ZT_stage = 3 }
-					LFB_ZT_settle_phase1 = yes
-				}
-				if = {
-					limit = { check_variable = { COX_ZT_day = 150 } }
-					LFB_ZT_finish_changzheng = yes
-				}
-			}
-			# 行军阶段：每 15 天掷一次随机事件
-			if = {
-				limit = {
-					has_country_flag = COX_ZT_changzheng_active
-					check_variable = { COX_ZT_stage = 2 }
-					OR = {
-						check_variable = { COX_ZT_day = 45 }
-						check_variable = { COX_ZT_day = 60 }
-						check_variable = { COX_ZT_day = 75 }
-						check_variable = { COX_ZT_day = 90 }
-					}
-				}
-				LFB_ZT_roll_ambush = yes
-			}
-			if = {
-				limit = {
-					has_country_flag = COX_ZT_changzheng_active
-					check_variable = { COX_ZT_stage = 3 }
-					OR = {
-						check_variable = { COX_ZT_day = 120 }
-						check_variable = { COX_ZT_day = 135 }
-					}
-				}
-				LFB_ZT_roll_desert = yes
+				LFB_ZT_advance_changzheng = yes
 			}
 			# 正统线：西北方面军不得下场打龙云
 			if = {

@@ -78,6 +78,10 @@ country_event = {
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
 	fire_only_once = yes
+	immediate = {
+		set_country_flag = COX_ZT_march_event_open
+		set_country_flag = COX_ZT_march_bombing_seen
+	}
 
 	option = {
 		name = COX_ZT.3.a
@@ -86,6 +90,8 @@ country_event = {
 			LFB_ZT_org_hit = yes
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -94,6 +100,7 @@ country_event = {
 	desc = COX_ZT.4.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.4.a
@@ -109,6 +116,8 @@ country_event = {
 			subtract_from_variable = { COX_ZT_red = 1 }
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -118,6 +127,10 @@ country_event = {
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
 	fire_only_once = yes
+	immediate = {
+		set_country_flag = COX_ZT_march_event_open
+		set_country_flag = COX_ZT_march_bandits_seen
+	}
 
 	option = {
 		name = COX_ZT.5.a
@@ -133,6 +146,8 @@ country_event = {
 			subtract_from_variable = { COX_ZT_red = 1 }
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -142,6 +157,10 @@ country_event = {
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
 	fire_only_once = yes
+	immediate = {
+		set_country_flag = COX_ZT_march_event_open
+		set_country_flag = COX_ZT_march_main_force_seen
+	}
 
 	option = {
 		name = COX_ZT.6.a
@@ -157,6 +176,8 @@ country_event = {
 			subtract_from_variable = { COX_ZT_red = 1 }
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -166,6 +187,10 @@ country_event = {
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
 	fire_only_once = yes
+	immediate = {
+		set_country_flag = COX_ZT_march_event_open
+		set_country_flag = COX_ZT_march_refugees_seen
+	}
 
 	option = {
 		name = COX_ZT.7.a
@@ -180,6 +205,8 @@ country_event = {
 		hidden_effect = {
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -188,6 +215,7 @@ country_event = {
 	desc = COX_ZT.8.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.8.a
@@ -204,6 +232,8 @@ country_event = {
 			add_to_variable = { COX_ZT_red = 1 }
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -212,6 +242,7 @@ country_event = {
 	desc = COX_ZT.9.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.9.a
@@ -226,6 +257,8 @@ country_event = {
 			set_country_flag = COX_ZT_raided_supply
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -234,6 +267,7 @@ country_event = {
 	desc = COX_ZT.10.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.10.a
@@ -242,6 +276,8 @@ country_event = {
 			LFB_ZT_org_hit = yes
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -250,6 +286,7 @@ country_event = {
 	desc = COX_ZT.11.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.11.a
@@ -258,6 +295,8 @@ country_event = {
 			LFB_ZT_org_hit = yes
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -266,6 +305,7 @@ country_event = {
 	desc = COX_ZT.12.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.12.a
@@ -274,6 +314,8 @@ country_event = {
 			LFB_ZT_org_hit = yes
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -282,6 +324,7 @@ country_event = {
 	desc = COX_ZT.13.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.13.a
@@ -290,6 +333,8 @@ country_event = {
 			LFB_ZT_org_hit = yes
 		}
 	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
 }
 
 country_event = {
@@ -298,12 +343,36 @@ country_event = {
 	desc = COX_ZT.14.d
 	picture = GFX_COX_the_long_march
 	is_triggered_only = yes
+	immediate = { set_country_flag = COX_ZT_march_event_open }
 
 	option = {
 		name = COX_ZT.14.a
 		hidden_effect = {
 			add_to_variable = { COX_ZT_org = 1 }
 			clamp_variable = { var = COX_ZT_org min = 0 max = 100 }
+		}
+	}
+
+	after = { LFB_ZT_resolve_march_event = yes }
+}
+
+country_event = {
+	id = COX_ZT.16
+	title = COX_ZT.16.t
+	desc = COX_ZT.16.d
+	picture = GFX_COX_the_long_march
+	is_triggered_only = yes
+
+	option = {
+		name = COX_ZT.16.a
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = COX_ZT_changzheng_active
+					has_country_flag = COX_ZT_arrival_report_pending
+				}
+				LFB_ZT_finish_changzheng = yes
+			}
 		}
 	}
 }
