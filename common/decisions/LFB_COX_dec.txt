@@ -926,6 +926,15 @@ Open_the_Gate_of_Steiner = {
 					has_war = no
 				}
 			}
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+			}
 		}
 		complete_effect = {
 			XBJ = {
@@ -994,6 +1003,15 @@ Open_the_Gate_of_Steiner = {
 				YUN = {
 					has_country_flag = YUN_long_yun_crusade_alter
 					has_war = no
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
 				}
 			}
 		}
@@ -1066,6 +1084,15 @@ Open_the_Gate_of_Steiner = {
 		}
 		available = {
 			always = yes
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+			}
 		}
 		fire_only_once = yes
 		complete_effect = {
@@ -1080,6 +1107,15 @@ Open_the_Gate_of_Steiner = {
 		}
 		available = {
 			always = yes
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+			}
 		}
 		fire_only_once = yes
 		complete_effect = {
@@ -1117,6 +1153,15 @@ Open_the_Gate_of_Steiner = {
 		available = {
 			always = yes
 			has_global_flag = LFB_WI_ongoing
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+			}
 		}
 		complete_effect = {
 			set_country_flag = COX_Liberation_of_Lanzhou
@@ -1202,6 +1247,17 @@ Open_the_Gate_of_Steiner = {
 				tag = YUN
 			}
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+			}
+		}
 		fire_only_once = yes
 		complete_effect = {
 			load_focus_tree = Long_Yun_take_over_Nanjing
@@ -1212,6 +1268,17 @@ Open_the_Gate_of_Steiner = {
 			AND = {
 				tag = COX
 				is_debug = yes
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
 			}
 		}
 		complete_effect = {
@@ -1323,6 +1390,76 @@ Open_the_Gate_of_Steiner = {
 		complete_effect = {
 			load_focus_tree = COX_Orthodox_Line_Start
 			mark_focus_tree_layout_dirty = yes
+		}
+	}
+	# 2026-12-05 调试：正统线一键触发云南政变（yun_unified.28），走 LFB 改写版夺权->西部暴动
+	debug_ZT_yunnan_coup = {
+		icon = GFX_decision_generic_decision
+		visible = {
+			is_debug = yes
+		}
+		available = {
+			has_game_rule = {
+				rule = LFB_GAW_status
+				option = LONG_YUN_ORTHODOX
+			}
+			YUN = {
+				exists = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			# 2026-12-06 与 IF 线 debug XBJ_YUN_tatakai 一致：XBJ.29 点完整棵云南国策（含吞并贵州）→ XBJ.31 触发政变
+			YUN = {
+				country_event = {
+					id = XBJ.29
+					days = 1
+				}
+				country_event = {
+					id = XBJ.31
+					days = 3
+				}
+			}
+		}
+	}
+	# 2026-12-06 调试：正统线「龙云战败」——直接结算西南崩盘 + 转场/切树
+	debug_ZT_long_yun_defeated = {
+		icon = GFX_decision_generic_decision
+		visible = {
+			is_debug = yes
+		}
+		available = {
+			has_game_rule = {
+				rule = LFB_GAW_status
+				option = LONG_YUN_ORTHODOX
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			LFB_ZT_orthodox_long_yun_defeat = yes
+		}
+	}
+	# 2026-12-06 调试：正统线「扰动」——直接执行 LFB_ZT_disturbance_effects
+	debug_ZT_disturbance = {
+		icon = GFX_decision_generic_decision
+		visible = {
+			is_debug = yes
+		}
+		available = {
+			has_game_rule = {
+				rule = LFB_GAW_status
+				option = LONG_YUN_ORTHODOX
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			LFB_ZT_disturbance_effects = yes
 		}
 	}
 	debug_COX_cool_little_mao = {

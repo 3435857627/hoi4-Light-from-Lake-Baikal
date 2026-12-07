@@ -399,6 +399,16 @@ XBJ_northwest_crisis = {
 					set_country_flag = XBJ_northwest_crisis_denfence_Jap_vic
 				}
 			}
+			# 正统线扰动：西北危机倒计时（日军入侵）截止时触发
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+				LFB_ZT_disturbance_effects = yes
+			}
 		}
 		complete_effect = {
 			GAN = {

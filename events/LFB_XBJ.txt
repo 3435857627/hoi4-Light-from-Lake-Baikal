@@ -433,7 +433,7 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = XBJ.25.a
-		# 正统线（护国军战败）：兰州失守不等于西北局线结束，三天后由 XBJ.30 把玩家带回新疆苏区
+		# 正统线（护国军战败）：第一阶段已改为与 IF 线一致（夺权->西部暴动->僵持->等待扰动），兰州失守先不结算
 		if = {
 			limit = {
 				has_game_rule = {
@@ -441,15 +441,17 @@ country_event = {
 					option = LONG_YUN_ORTHODOX
 				}
 			}
-			set_country_flag = XBJ_orthodox_handover
-			# 龙云按 IF 线的方式起兵（并入广西、西康，清空国策），西北方面军不下场
-			LFB_ZT_yunnan_rises = yes
-			# 兰州一失守，僵持结束：西南改组为高宗武的两个傀儡
-			LFB_ZT_southwest_collapse = yes
-			country_event = {
-				id = XBJ.30
-				days = 3
-			}
+			# 2026-12-05 正统线第一阶段改为与 IF 线一致（龙云夺权->西部暴动->僵持->等待扰动）；
+			# 兰州失守不再即时崩盘/转场；旧逻辑注释保留，长征内容不动，等扰动接入后再挂回来。
+			# set_country_flag = XBJ_orthodox_handover
+			# # 龙云按 IF 线的方式起兵（并入广西、西康，清空国策），西北方面军不下场
+			# LFB_ZT_yunnan_rises = yes
+			# # 兰州一失守，僵持结束：西南改组为高宗武的两个傀儡
+			# LFB_ZT_southwest_collapse = yes
+			# country_event = {
+			# 	id = XBJ.30
+			# 	days = 3
+			# }
 		}
 		else_if = {
 			limit = {

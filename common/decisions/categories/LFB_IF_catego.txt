@@ -18,6 +18,13 @@ COX_Nanking_Negotiation_category = {
 	visible = {
 		tag = COX
 		has_global_flag = COX_Nanking_Negotiation_ongoing
+		# 2026-12-05 正统线时整条南京谈判链不可用
+		NOT = {
+			has_game_rule = {
+				rule = LFB_GAW_status
+				option = LONG_YUN_ORTHODOX
+			}
+		}
 	}
 	desc = LFB_desc
 	priority = 100

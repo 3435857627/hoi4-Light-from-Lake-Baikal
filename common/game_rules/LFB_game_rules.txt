@@ -8,18 +8,20 @@ LFB_GAW_status = {
 		desc = "RULE_OPTION_LONG_YUN_WETDREAM_ENABLED_DESC"
 		allow_achievements = yes
 	}
-	option = {
-		name = LONG_YUN_WETDREAM_DISABLED
-		text = "RULE_OPTION_LONG_YUN_WETDREAM_DISABLED"
-		desc = "RULE_OPTION_LONG_YUN_WETDREAM_DISABLED_DESC"
-		allow_achievements = yes
-	}
+	# 2026-12-05 暂时隐藏旧「默认」分支（龙云被南京击败 -> 兰州失守即旧结局）。
+	# 本地化与 XBJ.25 的兜底分支保留，便于恢复与兼容旧档。
+	# option = {
+	# 	name = LONG_YUN_WETDREAM_DISABLED
+	# 	text = "RULE_OPTION_LONG_YUN_WETDREAM_DISABLED"
+	# 	desc = "RULE_OPTION_LONG_YUN_WETDREAM_DISABLED_DESC"
+	# 	allow_achievements = yes
+	# }
 	# 正统线：护国军战败，西南中央西撤，进入「再次长征」
 	option = {
 		name = LONG_YUN_ORTHODOX
 		text = "RULE_OPTION_LONG_YUN_ORTHODOX"
 		desc = "RULE_OPTION_LONG_YUN_ORTHODOX_DESC"
-		allow_achievements = no
+		allow_achievements = yes
 	}
 }
 LFB_SocIntern_status = {

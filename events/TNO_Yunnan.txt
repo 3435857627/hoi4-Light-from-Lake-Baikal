@@ -1590,9 +1590,15 @@ country_event = {#Lu Han is kindly told to fuck off
 		name = yun_unified.28.a
 		trigger = {
 			NOT = {
-				has_game_rule = {
-					rule = LFB_GAW_status
-					option = LONG_YUN_WETDREAM_ENABLED
+				OR = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_WETDREAM_ENABLED
+					}
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
 				}
 			}
 		}
@@ -1606,12 +1612,15 @@ country_event = {#Lu Han is kindly told to fuck off
 	option = {#Event Modified for LFB content
 		name = yun.unified.28.b
 		trigger = {
-			or ={
+			or = {
 				is_debug = yes
-
 				has_game_rule = {
-				rule = LFB_GAW_status
-				option = LONG_YUN_WETDREAM_ENABLED
+					rule = LFB_GAW_status
+					option = LONG_YUN_WETDREAM_ENABLED
+				}
+				has_game_rule = {
+					rule = LFB_GAW_status
+					option = LONG_YUN_ORTHODOX
 				}
 			}
 		}

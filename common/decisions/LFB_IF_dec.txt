@@ -30,10 +30,32 @@ LFB_YUN_wi = {
 		selectable_mission = no
 		days_mission_timeout = 90
 		complete_effect = {
-			LFB_WI_stage_1_effects = yes
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+				LFB_ZT_WI_stage_1_effects = yes
+			}
+			else = {
+				LFB_WI_stage_1_effects = yes
+			}
 		}
 		timeout_effect = {
-			LFB_WI_stage_1_effects = yes
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+				LFB_ZT_WI_stage_1_effects = yes
+			}
+			else = {
+				LFB_WI_stage_1_effects = yes
+			}
 		}
 	}
 }

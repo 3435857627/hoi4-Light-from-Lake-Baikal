@@ -34,8 +34,19 @@ on_actions = {
 	}
 	on_capitulation = {
 		effect = {
-			# 正统线：龙云政权垮台 -> 西南改组为南京的两个傀儡
+			# 2026-12-06 正统线：龙云投降 -> 西南崩盘 + 转场/切换国策树
 			if = {
+				limit = {
+					ROOT = { tag = YUN }
+					NOT = { has_global_flag = LFB_ZT_southwest_fallen }
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+				LFB_ZT_orthodox_long_yun_defeat = yes
+			}
+			else_if = {
 				limit = {
 					has_global_flag = LFB_ZT_route
 					NOT = { has_global_flag = LFB_ZT_southwest_fallen }

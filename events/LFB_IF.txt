@@ -57,7 +57,19 @@ country_event = {#妈的跟高宗武爆了
 			limit = { has_character_flag = YUN_WI_only_NRA }
 			clr_character_flag = YUN_WI_only_NRA
 		}
-		LFB_WI_Start_effects = yes
+		# 正统线/IF线分流：正统线用独立副本，IF 线保持原样
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = LFB_GAW_status
+					option = LONG_YUN_ORTHODOX
+				}
+			}
+			LFB_ZT_WI_Start_effects = yes
+		}
+		else = {
+			LFB_WI_Start_effects = yes
+		}
     }
 }
 

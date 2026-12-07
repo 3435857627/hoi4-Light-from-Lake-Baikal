@@ -1483,7 +1483,6 @@ focus_tree = {#土改后建设时期
 			custom_effect_tooltip = COX_equip_dev_rapid_tt
 			add_to_variable = { industrial_equipment_monthly_change = 3 }
 			custom_effect_tooltip = check_old_machines
-			add_resource = { type = power amount = 10 }
 			country_event = {
 				id = COX.84
 				days = 1

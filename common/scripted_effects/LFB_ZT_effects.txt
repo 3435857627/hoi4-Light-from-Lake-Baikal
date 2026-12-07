@@ -95,3 +95,232 @@ LFB_ZT_yunnan_rises = {
 		GAN = { white_peace = YUN }
 	}
 }
+
+# 正统线：扰动效果（触发暂未接入）
+# 取消双方僵持精神（LFB_wi_statemale）、撤销龙云战时加成（YUN_LFB_wi_buff），并清空龙云全部部队
+LFB_ZT_disturbance_effects = {
+	log = "LFB orthodox line: disturbance effects"
+	if = {
+		limit = { YUN = { exists = yes } }
+		YUN = {
+			remove_ideas = LFB_wi_statemale
+			remove_ideas = YUN_LFB_wi_buff
+			delete_unit = {}
+		}
+	}
+	if = {
+		limit = { CHI = { exists = yes } }
+		CHI = {
+			remove_ideas = LFB_wi_statemale
+		}
+	}
+}
+
+# 2026-12-06 正统线：龙云战败结算（西南崩盘 + 转场/切换国策树）
+# 由「龙云投降」on_capitulation 触发，也可由调试决议「龙云战败」直接调用
+LFB_ZT_orthodox_long_yun_defeat = {
+	log = "LFB orthodox line: Long Yun defeated chain"
+	set_global_flag = LFB_ZT_route
+	if = {
+		limit = { NOT = { has_global_flag = LFB_ZT_southwest_fallen } }
+		LFB_ZT_southwest_collapse = yes
+	}
+	# 玩家还在西北局：走 XBJ.30 转场（切到新疆，1 天后加载「危急关头」树）
+	if = {
+		limit = {
+			XBJ = { exists = yes is_ai = no }
+		}
+		XBJ = {
+			country_event = { id = XBJ.30 days = 3 }
+		}
+	}
+	# 玩家已经是新疆：直接置旗 + 1 天后加载树
+	else = {
+		if = {
+			limit = { COX = { exists = yes } }
+			COX = {
+				set_country_flag = COX_ZT_crisis
+				set_country_flag = COX_ZT_arrival_pending
+				country_event = { id = COX_ZT.15 days = 1 }
+			}
+		}
+	}
+}
+
+# 正统线：龙云起义（西部暴动）开始
+# 自 IF 线 common/scripted_effects/LFB_IF_scripted_effects.txt 的 LFB_WI_Start_effects 复制。
+# 本效果内没有 IF 线专属内容，暂时与 IF 版一致；正统线后续可独立修改，不影响 IF 线。
+LFB_ZT_WI_Start_effects = {
+	log = "LFB orthodox line: western insurrection started in [GetDateText]"
+	hidden_effect = {
+		set_global_flag = LFB_WI_ongoing
+		set_global_flag = LFB_WI_stage_0#起始阶段
+		every_country = { limit = { is_ai = no } news_event = WORLD.2062 }
+		every_country = {
+			limit = {
+				is_subject_of = CHI
+			}
+			CHI_save_pre_puppet_politics = yes
+			CHI = {
+				end_puppet = PREV
+			}
+			CHI_apply_pre_puppet_politics = yes
+		}
+		CHI = {
+			leave_faction = yes
+			create_faction = CHI_THE_CHINESE_LEAGUE
+			add_ideas = CHI_Western_Insurrection
+			add_political_power = -150
+			add_stability = -0.30
+			add_war_support = 0.1
+			set_temp_variable = { gdp_growth_temp = -4 }
+			econ_gdp_growth_change = yes
+			set_temp_variable = { inflation_temp = 5 }
+			econ_inflation_change = yes
+			econ_lower_credit_rating = yes
+			country_event = { id = yun_wi.16 days = 3 }
+		}
+		JAP = {
+			country_event = { id = japchiinteraction.6 }
+		}
+		YUN = {
+			declare_war_on = {
+				target = CHI
+				type = annex_everything
+			}
+			add_ideas = {
+				YUN_LFB_wi_buff
+			}
+			set_temp_variable = { gdp_growth_temp = -2.0 }
+			econ_gdp_growth_change = yes
+			set_temp_variable = { inflation_temp = 2.5 }
+			econ_inflation_change = yes
+			XIK = {
+				every_unit_leader = {
+                	set_nationality = YUN
+           		}
+			}
+			annex_country = {
+				target = XIK
+				transfer_troops = yes
+			}
+
+			transfer_state = 605
+			transfer_state = 1537
+			transfer_state = 1538
+			transfer_state = 2358
+			transfer_state = 2359
+			transfer_state = 2360
+			transfer_state = 2368
+			transfer_state = 2369
+			transfer_state = 2370
+			transfer_state = 2371
+			transfer_state = 2372
+			transfer_state = 2373
+			transfer_state = 2438
+			add_state_core = 2358
+			add_state_core = 2359
+			add_state_core = 2360
+			add_state_core = 2368
+			add_state_core = 2369
+			add_state_core = 2370
+			add_state_core = 2371
+			add_state_core = 2372
+			add_state_core = 2373
+			add_state_core = 2438
+
+			605 = {
+				add_core_of = YUN
+				set_demilitarized_zone = no
+				create_unit = {
+					division = "division_template = \"Bubing Shi\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
+					owner = YUN
+					count = 1
+				}
+			}
+			1537 = {
+				add_core_of = YUN
+				set_demilitarized_zone = no
+				create_unit = {
+					division = "division_template = \"Bubing Shi\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
+					owner = YUN
+					count = 1
+				}
+			}
+			1538 = {
+				add_core_of = YUN
+				set_demilitarized_zone = no
+				create_unit = {
+					division = "division_template = \"Bubing Shi\" start_experience_factor = 0.25 start_equipment_factor = 1.0"
+					owner = YUN
+					count = 1
+				}
+			}
+			620 = {#襄阳
+				add_core_of = YUN
+			}
+			921 = {#重庆
+				add_core_of = YUN
+			}
+			602 = {#长沙
+				add_core_of = YUN
+			}
+			905 = {#西康
+				add_core_of = YUN
+			}
+		}
+		GNG = { #Guangdong WI events
+			country_event = { id = GNG_Western_Insurrection.1 days = 3 }
+		}
+		
+	}
+}
+
+# 正统线：龙云起义（西部暴动）进入僵持阶段
+# 自 IF 线 common/scripted_effects/LFB_IF_scripted_effects.txt 的 LFB_WI_stage_1_effects 复制，并移除以下 IF 线专属内容：
+#   1) NCC（华北政务委员会）生成：载入 NCC_GAW、加入日本经济圈、接收华北州、加核心、禁运
+#   2) JAP 把 NCC 拉进阵营
+#   3) XBJ 触发 LFB_COX_wi.1（切到 COX 并加载华北战役树）
+#   4) SHX 的 COX_nc.8 事件与 956 补给节点
+# 正统线保留：西部暴动阶段旗标、YUN/CHI 僵持精神、YUN 吞并广西（崩盘时会释放）。
+# 正统线自己的转场由 LFB_ZT_orthodox_long_yun_defeat -> XBJ.30 负责，不走 LFB_COX_wi.1。
+LFB_ZT_WI_stage_1_effects = {
+	log = "LFB orthodox line: western insurgency entered stalemate in [GetDateText]"
+
+	#切换全局状态
+	clr_global_flag = LFB_WI_stage_0 #起始阶段
+	set_global_flag = LFB_WI_stage_1 #僵持阶段
+
+	#让CHI和YUN陷入僵持
+	YUN = {
+		add_ideas = LFB_wi_statemale
+	}
+	CHI = {
+		add_ideas = LFB_wi_statemale
+	}
+	# every_state = {
+	# 	limit = {
+	# 		OR = {
+	# 			is_core_of = CHI
+	# 			is_core_of = YUN
+	# 		}
+	# 	}
+	# 	add_province_modifier = {
+	# 		static_modifiers  = { unplanned_offensive }
+	# 		province = { all_provinces = yes }
+	# 	}
+	# }
+	#龙云起兵时吞并广西（正统线崩盘效果会释放 GUX）
+	GUX = {
+		every_unit_leader = {
+            set_nationality = YUN
+        }
+	}
+	YUN = {
+		annex_country = {
+			target = GUX
+			transfer_troops = yes
+		}
+	}
+
+}

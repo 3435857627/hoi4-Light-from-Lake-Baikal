@@ -5,6 +5,17 @@ COX_Nanking_Negotiation_category = {
 		visible = {
 		    is_debug = yes
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = LFB_ZT_IF_debug_locked_tt
+				NOT = {
+					has_game_rule = {
+						rule = LFB_GAW_status
+						option = LONG_YUN_ORTHODOX
+					}
+				}
+			}
+		}
 		complete_effect = {
 			set_temp_variable = { COX_NN_willing_changing_value = 4}
 			COX_NN_CPC_willing_change = yes
