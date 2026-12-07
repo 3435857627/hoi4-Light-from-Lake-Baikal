@@ -2,130 +2,130 @@ spriteTypes = {
 	# 物资图标的两帧分别为彩色和灰色。
 	spriteType = {
 		name = "GFX_ZT_core"
-		texturefile = "gfx/scripted_gui/COX_ZT/介绍.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/information_icon.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_xnld"
-		texturefile = "gfx/scripted_gui/COX_ZT/西南联大图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/southwestern_university_icon.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_yichan"
-		texturefile = "gfx/scripted_gui/COX_ZT/文物-图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/university_artifacts_icon.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_wenwu"
-		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/national_protection_army_industry_icon.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_laosu"
-		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/soviet_area_workers_icon.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_yiyuan"
-		texturefile = "gfx/scripted_gui/COX_ZT/医院图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/wartime_hospital_icon.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_redarmy"
-		texturefile = "gfx/scripted_gui/COX_ZT/红军主力图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/red_army_main_force_icon.png"
 		noOfFrames = 2
 	}
 	# 决议图标使用 36×36，给标题留下空间。
 	spriteType = {
 		name = "GFX_ZT_decision_laosu"
-		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人决议图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/soviet_area_workers_decision_icon.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_decision_redarmy"
-		texturefile = "gfx/scripted_gui/COX_ZT/红军主力决议图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/red_army_main_force_decision_icon.png"
 	}
 	# 详情图，编号与 COX_ZT_gui_selection 一致。
 	spriteType = {
 		name = "GFX_ZT_pic_0"
-		texturefile = "gfx/scripted_gui/COX_ZT/撤离核心.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/evacuation_core_portrait.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_pic_1"
-		texturefile = "gfx/scripted_gui/COX_ZT/西南联大.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/southwestern_university_portrait.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_pic_2"
-		texturefile = "gfx/scripted_gui/COX_ZT/文物.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/university_artifacts_portrait.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_pic_3"
-		texturefile = "gfx/scripted_gui/COX_ZT/护国军-遗产.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/national_protection_army_industry_portrait.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_pic_4"
-		texturefile = "gfx/scripted_gui/COX_ZT/老苏区工人.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/soviet_area_workers_portrait.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_pic_5"
-		texturefile = "gfx/scripted_gui/COX_ZT/卫生队.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/wartime_hospital_portrait.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_pic_6"
-		texturefile = "gfx/scripted_gui/COX_ZT/红军主力.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/red_army_main_force_portrait.png"
 	}
 	# 面板与仪表
 	spriteType = {
 		name = "GFX_ZT_panel_background"
-		texturefile = "gfx/scripted_gui/COX_ZT/面板底色.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/panel_background.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_outer"
-		texturefile = "gfx/scripted_gui/COX_ZT/外框.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/panel_frame.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_bg"
-		texturefile = "gfx/scripted_gui/COX_ZT/背景.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/route_map_background.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_route1"
-		texturefile = "gfx/scripted_gui/COX_ZT/路线1.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/route_segment_1.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_route2"
-		texturefile = "gfx/scripted_gui/COX_ZT/路线2.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/route_segment_2.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_route2_loc"
-		texturefile = "gfx/scripted_gui/COX_ZT/路线2地点.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/route_segment_2_waypoints.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_route3"
-		texturefile = "gfx/scripted_gui/COX_ZT/路线3.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/route_segment_3.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_marker"
-		texturefile = "gfx/scripted_gui/COX_ZT/地点.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/route_endpoint_marker.png"
 		noOfFrames = 2
 	}
 	spriteType = {
 		name = "GFX_ZT_gauge_exp"
-		texturefile = "gfx/scripted_gui/COX_ZT/暴露值仪表.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/exposure_meter.png"
 		noOfFrames = 24
 	}
 	spriteType = {
 		name = "GFX_ZT_gauge_org"
-		texturefile = "gfx/scripted_gui/COX_ZT/组织度仪表.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/organization_meter.png"
 		noOfFrames = 51
 	}
 	spriteType = {
 		name = "GFX_ZT_global_conflict_map"
-		texturefile = "gfx/scripted_gui/COX_ZT/全球冲突地图.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/global_conflict_map.png"
 	}
 	spriteType = {
 		name = "GFX_ZT_global_conflict_icon"
-		texturefile = "gfx/scripted_gui/COX_ZT/全球冲突图标.png"
+		texturefile = "gfx/scripted_gui/COX_ZT/global_conflict_tab_icon.png"
 	}
 }
