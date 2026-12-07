@@ -97,43 +97,37 @@ guiTypes = {
 		buttonType = {
 			name = "COX_ZT_select_xnld"
 			quadTextureSprite = "GFX_ZT_xnld"
-			position = { x = 292 y = 120 }
-			scale = 0.50
+			position = { x = 259 y = 240 }
 			pdx_tooltip = COX_ZT_gui_title_1
 		}
 		buttonType = {
 			name = "COX_ZT_select_yichan"
 			quadTextureSprite = "GFX_ZT_yichan"
-			position = { x = 294 y = 151 }
-			scale = 0.53
+			position = { x = 299 y = 242 }
 			pdx_tooltip = COX_ZT_gui_title_2
 		}
 		buttonType = {
 			name = "COX_ZT_select_wenwu"
 			quadTextureSprite = "GFX_ZT_wenwu"
-			position = { x = 293 y = 182 }
-			scale = 0.52
+			position = { x = 298 y = 166 }
 			pdx_tooltip = COX_ZT_gui_title_3
 		}
 		buttonType = {
 			name = "COX_ZT_select_laosu"
 			quadTextureSprite = "GFX_ZT_laosu"
-			position = { x = 294 y = 212 }
-			scale = 0.52
+			position = { x = 300 y = 120 }
 			pdx_tooltip = COX_ZT_gui_title_4
 		}
 		buttonType = {
 			name = "COX_ZT_select_yiyuan"
 			quadTextureSprite = "GFX_ZT_yiyuan"
-			position = { x = 292 y = 244 }
-			scale = 0.55
+			position = { x = 297 y = 206 }
 			pdx_tooltip = COX_ZT_gui_title_5
 		}
 		buttonType = {
 			name = "COX_ZT_select_redarmy"
 			quadTextureSprite = "GFX_ZT_redarmy"
-			position = { x = 287 y = 276 }
-			scale = 0.50
+			position = { x = 286 y = 275 }
 			pdx_tooltip = COX_ZT_gui_title_6
 		}
 
@@ -221,24 +215,39 @@ guiTypes = {
 
 		iconType = {
 			name = "COX_ZT_global_conflict_map"
-			spriteType = "GFX_ZT_bg"
-			position = { x = 87 y = 24 }
+			spriteType = "GFX_ZT_global_conflict_map"
+			position = { x = 83 y = 24 }
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "COX_ZT_global_conflict_map_info"
+			quadTextureSprite = "GFX_ZT_core"
+			position = { x = 361 y = 33 }
+			pdx_tooltip = COX_ZT_open_panel
+		}
+		instantTextBoxType = {
+			name = "COX_ZT_global_conflict_stage"
+			position = { x = 40 y = 291 }
+			text = "COX_ZT_global_conflict_progress"
+			font = "hoi_18mbs"
+			maxWidth = 416
+			maxHeight = 27
+			format = center
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "COX_ZT_global_conflict_briefing"
-			position = { x = 40 y = 293 }
+			position = { x = 48 y = 332 }
 			text = "COX_ZT_changzheng_desc"
 			font = "hoi_18mbs"
-			maxWidth = 416
-			maxHeight = 90
-			format = center
+			maxWidth = 400
+			maxHeight = 75
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "COX_ZT_global_conflict_open"
-			position = { x = 174 y = 385 }
-			quadTextureSprite = "GFX_button_148x34"
+			position = { x = 174 y = 424 }
+			quadTextureSprite = "GFX_tno_button_148x34"
 			buttonText = "COX_ZT_open_panel"
 			buttonFont = "hoi_16mbs"
 		}

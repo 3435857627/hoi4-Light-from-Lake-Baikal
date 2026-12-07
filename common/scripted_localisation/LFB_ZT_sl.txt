@@ -13,18 +13,95 @@ defined_text = {
 
 defined_text = {
 	name = COX_ZT_gui_GetTitle
-	text = { localization_key = "COX_ZT_gui_title_[?COX_ZT_gui_selection|0]" }
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 1 } }
+		localization_key = COX_ZT_gui_title_1
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 2 } }
+		localization_key = COX_ZT_gui_title_2
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 3 } }
+		localization_key = COX_ZT_gui_title_3
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 4 } }
+		localization_key = COX_ZT_gui_title_4
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 5 } }
+		localization_key = COX_ZT_gui_title_5
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 6 } }
+		localization_key = COX_ZT_gui_title_6
+	}
+	text = { localization_key = COX_ZT_gui_title_0 }
 }
 
 defined_text = {
 	name = COX_ZT_gui_GetDescription
-	text = { localization_key = "COX_ZT_gui_desc_[?COX_ZT_gui_selection|0]" }
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 1 } }
+		localization_key = COX_ZT_gui_desc_1
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 2 } }
+		localization_key = COX_ZT_gui_desc_2
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 3 } }
+		localization_key = COX_ZT_gui_desc_3
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 4 } }
+		localization_key = COX_ZT_gui_desc_4
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 5 } }
+		localization_key = COX_ZT_gui_desc_5
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 6 } }
+		localization_key = COX_ZT_gui_desc_6
+	}
+	text = { localization_key = COX_ZT_gui_desc_0 }
+}
+
+defined_text = {
+	name = COX_ZT_gui_GetPicture
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 1 } }
+		localization_key = GFX_ZT_pic_1
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 2 } }
+		localization_key = GFX_ZT_pic_2
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 3 } }
+		localization_key = GFX_ZT_pic_3
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 4 } }
+		localization_key = GFX_ZT_pic_4
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 5 } }
+		localization_key = GFX_ZT_pic_5
+	}
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 6 } }
+		localization_key = GFX_ZT_pic_6
+	}
+	text = { localization_key = GFX_ZT_pic_0 }
 }
 
 defined_text = {
 	name = COX_ZT_gui_GetItemStatus
 	text = {
-		trigger = { check_variable = { COX_ZT_gui_selection = 0 } }
+		trigger = { NOT = { check_variable = { COX_ZT_gui_selection > 0 } } }
 		localization_key = COX_ZT_gui_core_status
 	}
 	text = {
@@ -59,4 +136,22 @@ defined_text = {
 		localization_key = COX_ZT_gui_item_selected
 	}
 	text = { localization_key = COX_ZT_gui_item_unselected }
+}
+
+defined_text = {
+	name = LFB_GetFopoConflictIcon
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_LFB_Changzheng } }
+		localization_key = GFX_ZT_global_conflict_icon
+	}
+	text = { localization_key = "[Get_fopo_icon]" }
+}
+
+defined_text = {
+	name = LFB_GetFopoGenericConflictTitle
+	text = {
+		trigger = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
+		localization_key = COX_ZT_changzheng
+	}
+	text = { localization_key = "[?selected_conflict_id.GetTokenLocalizedKey]" }
 }

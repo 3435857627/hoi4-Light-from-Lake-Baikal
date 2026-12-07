@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  COX_ZT_changzheng:0 "再次长征"
- COX_ZT_changzheng_desc:0 "西南中央将在三十天内选定随行队伍，随后穿越敌后与青甘，撤往乌鲁木齐。随行队伍越多，撤离时的暴露值越高。"
+ COX_ZT_changzheng_desc:0 "西南中央有三十天选定随行队伍。\n队伍将穿越敌后与青甘，撤往乌鲁木齐。\n随行队伍越多，暴露值越高。"
  COX_ZT_carry_xnld:0 "携带：西南联大：师生"
  COX_ZT_carry_xnld_desc:0 "西南联大师生与他们随身携带的教具、仪器和书籍。"
  COX_ZT_drop_xnld:0 "卸下：西南联大：师生"
@@ -27,7 +27,7 @@
  COX_ZT_drop_redarmy_desc:0 "把「红军主力」留在西南，队伍更隐蔽。"
 
  GC_LFB_Changzheng:0 "$COX_ZT_changzheng$"
- TNO_fopo_generic_conflict:0 "[?selected_conflict_id.GetTokenLocalizedKey]"
+ TNO_fopo_generic_conflict:0 "[LFB_GetFopoGenericConflictTitle]"
  COX_ZT_open_panel:0 "打开长征面板"
  COX_ZT_open_panel_desc:0 "查看当前阶段、行军路线与撤离名单。"
  COX_ZT_need_teachers_tt:0 "已安排西南联大师生随行"
