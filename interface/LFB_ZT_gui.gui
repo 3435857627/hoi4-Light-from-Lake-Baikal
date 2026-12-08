@@ -1,7 +1,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "COX_ZT_GUI"
-		position = { x = 25 y = 104 }
+		position = { x = 0 y = 85 }
 		size = { width = 500 height = 520 }
 
 		iconType = {
@@ -35,12 +35,6 @@ guiTypes = {
 			position = { x = 45 y = 139 }
 			alwaystransparent = yes
 		}
-		buttonType = {
-			name = "COX_ZT_start_marker"
-			quadTextureSprite = "GFX_ZT_marker"
-			position = { x = 188 y = 266 }
-			pdx_tooltip = COX_ZT_start_marker_tt
-		}
 		iconType = {
 			name = "COX_ZT_destination_marker"
 			spriteType = "GFX_ZT_marker"
@@ -73,6 +67,12 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+		buttonType = {
+			name = "COX_ZT_start_marker"
+			quadTextureSprite = "GFX_ZT_marker"
+			position = { x = 188 y = 266 }
+			pdx_tooltip = COX_ZT_start_marker_tt
+		}
 		buttonType = {
 			name = "COX_ZT_select_help"
 			quadTextureSprite = "GFX_ZT_core"
@@ -196,7 +196,7 @@ guiTypes = {
 			name = "COX_ZT_march_progress_bar"
 			spriteType = "GFX_ZT_march_progress"
 			position = { x = 0 y = 24 }
-			pdx_tooltip = COX_ZT_gui_progress_tt
+			alwaystransparent = yes
 		}
 	}
 }

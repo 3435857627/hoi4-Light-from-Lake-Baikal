@@ -4,7 +4,6 @@
  COX_ZT_stage_name_3:0 "青甘跋涉"
  COX_ZT_gui_stage:0 "§Y[COX_ZT_stage_name_text]§!"
  COX_ZT_gui_progress:0 "§D长征进度§!"
- COX_ZT_gui_progress_tt:0 "$COX_ZT_gui_progress$　[?COX_ZT_day|0] / 150 天"
  COX_ZT_view_conflict_tt:0 "在「全球冲突」中查看「再次长征」。"
  COX_ZT_gauge_exp_tt:0 "§M暴露值§!　[?COX_ZT_exp|0] / 23\n随行队伍越多，遭遇事件时损失的组织度越多。"
  COX_ZT_gauge_org_tt:0 "§M组织度§!　[?COX_ZT_org|2] / 100\n行军事件可降低组织度，阶段结束时按剩余组织度结算损失。"

@@ -1,7 +1,8 @@
 scripted_gui = {
 	COX_ZT_GUI = {
 		context_type = player_context
-		parent_window_name = powerbalanceview
+		# 挂到全球冲突装饰框上方，避免平级窗口遮住地图按钮。
+		parent_scripted_gui = "TNO_fopo_container"
 		window_name = "COX_ZT_GUI"
 
 		visible = {
