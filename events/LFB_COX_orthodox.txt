@@ -54,6 +54,7 @@ country_event = {
 
     option = {
         name = COX_ZT.1.a
+        custom_effect_tooltip = COX_ZT_view_conflict_tt
         # 兼容更新前已经弹出该事件、但尚未确认的存档。
         hidden_effect = { LFB_ZT_start_changzheng = yes }
     }

@@ -37,7 +37,11 @@ defined_text = {
 		trigger = { check_variable = { COX_ZT_gui_selection = 6 } }
 		localization_key = COX_ZT_gui_title_6
 	}
-	text = { localization_key = COX_ZT_gui_title_0 }
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 7 } }
+		localization_key = COX_ZT_gui_title_7
+	}
+	text = { localization_key = COX_ZT_gui_help_title }
 }
 
 defined_text = {
@@ -66,7 +70,11 @@ defined_text = {
 		trigger = { check_variable = { COX_ZT_gui_selection = 6 } }
 		localization_key = COX_ZT_gui_desc_6
 	}
-	text = { localization_key = COX_ZT_gui_desc_0 }
+	text = {
+		trigger = { check_variable = { COX_ZT_gui_selection = 7 } }
+		localization_key = COX_ZT_gui_desc_7
+	}
+	text = { localization_key = COX_ZT_gui_help_desc }
 }
 
 defined_text = {
@@ -95,13 +103,13 @@ defined_text = {
 		trigger = { check_variable = { COX_ZT_gui_selection = 6 } }
 		localization_key = GFX_ZT_pic_6
 	}
-	text = { localization_key = GFX_ZT_pic_0 }
+	text = { localization_key = GFX_ZT_pic_7 }
 }
 
 defined_text = {
 	name = COX_ZT_gui_GetItemStatus
 	text = {
-		trigger = { NOT = { check_variable = { COX_ZT_gui_selection > 0 } } }
+		trigger = { check_variable = { COX_ZT_gui_selection = 7 } }
 		localization_key = COX_ZT_gui_core_status
 	}
 	text = {
@@ -145,13 +153,4 @@ defined_text = {
 		localization_key = GFX_ZT_global_conflict_icon
 	}
 	text = { localization_key = "[Get_fopo_icon]" }
-}
-
-defined_text = {
-	name = LFB_GetFopoGenericConflictTitle
-	text = {
-		trigger = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
-		localization_key = COX_ZT_changzheng
-	}
-	text = { localization_key = "[?selected_conflict_id.GetTokenLocalizedKey]" }
 }

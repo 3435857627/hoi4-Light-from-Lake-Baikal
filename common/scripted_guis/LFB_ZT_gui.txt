@@ -1,15 +1,22 @@
 scripted_gui = {
 	COX_ZT_GUI = {
 		context_type = player_context
+		parent_window_name = powerbalanceview
 		window_name = "COX_ZT_GUI"
 
 		visible = {
 			tag = COX
 			has_country_flag = COX_ZT_changzheng_active
-			NOT = { has_country_flag = COX_ZT_gui_closed }
+			check_variable = { TNO_BoP_SelectedTab = token:BoP_Tab_GlobalConflicts }
+			check_variable = { selected_conflict_id = token:GC_LFB_Changzheng }
 		}
 
 		triggers = {
+			COX_ZT_carried_pic_visible = { check_variable = { COX_ZT_gui_selection > 0 } }
+			COX_ZT_carried_summary_visible = { check_variable = { COX_ZT_gui_selection > 0 } }
+			COX_ZT_help_schedule_visible = { NOT = { check_variable = { COX_ZT_gui_selection > 0 } } }
+			COX_ZT_help_hint_visible = { NOT = { check_variable = { COX_ZT_gui_selection > 0 } } }
+
 			COX_ZT_map_bg_visible = {
 				set_temp_variable = { COX_ZT_east_route_frame = 1 }
 				set_temp_variable = { COX_ZT_west_route_frame = 1 }
@@ -29,7 +36,7 @@ scripted_gui = {
 				add_to_temp_variable = { COX_ZT_exp_frame = 1 }
 			}
 			COX_ZT_gauge_org_visible = {
-				# 组织度 0–100 每两点一帧，底部数字仍显示原值。
+				# 组织度 0–100 每两点一帧。
 				set_temp_variable = { COX_ZT_org_frame = COX_ZT_org }
 				clamp_temp_variable = { var = COX_ZT_org_frame min = 0 max = 100 }
 				divide_temp_variable = { COX_ZT_org_frame = 2 }
@@ -97,8 +104,9 @@ scripted_gui = {
 		}
 
 		effects = {
-			COX_ZT_close_click = { set_country_flag = COX_ZT_gui_closed }
-			COX_ZT_select_core_click = { set_variable = { COX_ZT_gui_selection = 0 } }
+			# 0 为玩法介绍，1–6 为可选随行队伍，7 为中共中央核心。
+			COX_ZT_select_help_click = { set_variable = { COX_ZT_gui_selection = 0 } }
+			COX_ZT_start_marker_click = { set_variable = { COX_ZT_gui_selection = 7 } }
 			COX_ZT_select_xnld_click = { set_variable = { COX_ZT_gui_selection = 1 } }
 			COX_ZT_select_yichan_click = { set_variable = { COX_ZT_gui_selection = 2 } }
 			COX_ZT_select_wenwu_click = { set_variable = { COX_ZT_gui_selection = 3 } }
@@ -108,10 +116,10 @@ scripted_gui = {
 		}
 	}
 
-	COX_ZT_global_conflict = {
+	COX_ZT_march_progress = {
 		context_type = player_context
 		parent_window_name = powerbalanceview
-		window_name = "COX_ZT_global_conflict"
+		window_name = "COX_ZT_march_progress"
 
 		visible = {
 			tag = COX
@@ -120,9 +128,14 @@ scripted_gui = {
 			check_variable = { selected_conflict_id = token:GC_LFB_Changzheng }
 		}
 
-		effects = {
-			COX_ZT_global_conflict_open_click = { clr_country_flag = COX_ZT_gui_closed }
-			COX_ZT_global_conflict_map_info_click = { clr_country_flag = COX_ZT_gui_closed }
+		triggers = {
+			COX_ZT_march_progress_bar_visible = {
+				set_temp_variable = { COX_ZT_progress_frame = COX_ZT_day }
+				clamp_temp_variable = { var = COX_ZT_progress_frame min = 0 max = 150 }
+			}
+		}
+		properties = {
+			COX_ZT_march_progress_bar = { frame = COX_ZT_progress_frame }
 		}
 	}
 }

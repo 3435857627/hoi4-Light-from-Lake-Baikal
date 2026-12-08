@@ -97,8 +97,10 @@ scripted_gui = {
 			}
 			conflict_status_visible = {
 				TNO_fopo_should_display_homefront = no
+				NOT = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
 			}
 			conflict_title_visible = {
+				NOT = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
 				OR = {
 					TNO_fopo_should_display_homefront = no
 					NOT = {
@@ -108,6 +110,7 @@ scripted_gui = {
 				}
 			}
 			conflict_title_visible = {
+				NOT = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
 				OR = {
 					TNO_fopo_should_display_homefront = no
 					NOT = {
@@ -165,7 +168,7 @@ scripted_gui = {
 
 		visible = { # pain
 			check_variable = { TNO_BoP_SelectedTab = token:BoP_Tab_GlobalConflicts }
-			# LFB: COX_ZT_global_conflict provides the layout for the Long March.
+			# LFB: COX_ZT_GUI provides the layout for the Long March.
 			NOT = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
 			NOT = {
 				AND = {

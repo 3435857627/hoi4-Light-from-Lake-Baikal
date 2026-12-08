@@ -45,7 +45,7 @@ spriteTypes = {
 	}
 	# 详情图，编号与 COX_ZT_gui_selection 一致。
 	spriteType = {
-		name = "GFX_ZT_pic_0"
+		name = "GFX_ZT_pic_7"
 		texturefile = "gfx/scripted_gui/COX_ZT/evacuation_core_portrait.png"
 	}
 	spriteType = {
@@ -73,10 +73,6 @@ spriteTypes = {
 		texturefile = "gfx/scripted_gui/COX_ZT/red_army_main_force_portrait.png"
 	}
 	# 面板与仪表
-	spriteType = {
-		name = "GFX_ZT_panel_background"
-		texturefile = "gfx/scripted_gui/COX_ZT/panel_background.png"
-	}
 	spriteType = {
 		name = "GFX_ZT_outer"
 		texturefile = "gfx/scripted_gui/COX_ZT/panel_frame.png"
@@ -120,9 +116,14 @@ spriteTypes = {
 		texturefile = "gfx/scripted_gui/COX_ZT/organization_meter.png"
 		noOfFrames = 51
 	}
-	spriteType = {
-		name = "GFX_ZT_global_conflict_map"
-		texturefile = "gfx/scripted_gui/COX_ZT/global_conflict_map.png"
+	progressbartype = {
+		name = "GFX_ZT_march_progress"
+		textureFile1 = "gfx/scripted_gui/COX_ZT/march_progress_full.png"
+		textureFile2 = "gfx/scripted_gui/COX_ZT/march_progress_empty.png"
+		size = { x = 476 y = 12 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+		steps = 150
 	}
 	spriteType = {
 		name = "GFX_ZT_global_conflict_icon"
