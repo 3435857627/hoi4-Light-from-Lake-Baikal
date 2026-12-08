@@ -1,3 +1,5 @@
+music_station = "base_music"
+
 music = {
 	song = "The Internationale(Waltz ver.)"
 	chance = {

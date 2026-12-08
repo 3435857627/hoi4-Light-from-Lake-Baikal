@@ -1,18 +1,18 @@
 spriteTypes = {
     spriteType = {
         name = "GFX_LFB_guangdongju"
-        texturefile = "gfx/scripted_gui/guangdong/guangdongju.png"
+        texturefile = "gfx/interface/factions/CPC_guangdong.png"
     }
     spriteType = {
         name = "GFX_LFB_guangxiju"
-        texturefile = "gfx/scripted_gui/guangdong/guangxiju.png"
+        texturefile = "gfx/interface/factions/CPCC.png"
     }
     spriteType = {
         name = "GFX_LFB_yunanju"
-        texturefile = "gfx/scripted_gui/guangdong/yunanju.png"
+        texturefile = "gfx/interface/factions/CPC_Southern_Bureau.png"
     }
     spriteType = {
         name = "GFX_LFB_yuenanju"
-        texturefile = "gfx/scripted_gui/guangdong/yuenanju.png"
+        texturefile = "gfx/interface/factions/CPV_Southern_Bureau.png"
     }
 }
