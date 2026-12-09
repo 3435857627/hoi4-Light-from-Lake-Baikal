@@ -1,0 +1,861 @@
+# 覆盖 TNO 的 Get_fopo_icon：给「再次长征」（GC_LFB_Changzheng）指定专属图标。
+# 其余分支原样复制自 TNO 1.10.0c 的 common/scripted_localisation/TNO_fopo_scripted_loc.txt。
+# 注意：TNO 更新后这份副本可能过期，升级 TNO 时需要重新同步。
+defined_text = {
+	name = Get_fopo_icon
+	text = { # LFB 正统线：再次长征
+		trigger = { check_variable = { conflict_id = token:GC_LFB_Changzheng } }
+		localization_key = "GFX_fopo_lfb_changzheng"
+	}
+	text = { # Malayan Emergency, USA
+		trigger = { check_variable = { conflict_id = token:GC_MalayanCW } tag = USA }
+		localization_key = "GFX_fopo_malaya_civil_war_icon_us"
+	}
+	text = { # Malayan Emergency, Japan
+		trigger = { check_variable = { conflict_id = token:GC_MalayanCW } tag = JAP }
+		localization_key = "GFX_fopo_malaya_civil_war_icon_jap"
+	}
+	text = { # Iran Civil War, USA post-coalition collapse
+		trigger = { check_variable = { conflict_id = token:GC_IranCW } tag = USA has_global_flag = TNO_IRA_collapsed_coalition }
+		localization_key = "GFX_fopo_iran_civil_war_icon_us"
+	}
+	text = { # Iran Civil War, USA pre-coalition collapse
+		trigger = { check_variable = { conflict_id = token:GC_IranCW } tag = USA }
+		localization_key = "GFX_fopo_iran_civil_war_icon_us_early"
+	}
+	text = { # Iran Civil War, Germany
+		trigger = { check_variable = { conflict_id = token:GC_IranCW } tag = GER }
+		localization_key = "GFX_fopo_iran_civil_war_icon_ger"
+	}
+	text = { # Iran Civil War, Japan
+		trigger = { check_variable = { conflict_id = token:GC_IranCW } tag = JAP }
+		localization_key = "GFX_fopo_iran_civil_war_icon_jap"
+	}
+	text = { # Indonesian Civil War, USA
+		trigger = { check_variable = { conflict_id = token:GC_IndonesiaCW } tag = USA }
+		localization_key = "GFX_fopo_indonesia_icon_us"
+	}
+	text = { # Indonesian Civil War, GER
+		trigger = { check_variable = { conflict_id = token:GC_IndonesiaCW } tag = GER }
+		localization_key = "GFX_fopo_indonesia_icon_us"
+	}
+	text = { # Indonesian Civil War, Japan
+		trigger = { check_variable = { conflict_id = token:GC_IndonesiaCW } tag = JAP }
+		localization_key = "GFX_fopo_indonesia_icon_jap"
+	}
+	text = { # SAW, USA
+		trigger = { check_variable = { conflict_id = token:GC_SAW } tag = USA }
+		localization_key = "GFX_fopo_saw_icon_us"
+	}
+	text = { # SAW, Germany
+		trigger = { check_variable = { conflict_id = token:GC_SAW } tag = GER }
+		localization_key = "GFX_fopo_saw_icon_ger"
+	}
+	text = { # SAW, BRA
+		trigger = { check_variable = { conflict_id = token:GC_SAW } tag = BRA }
+		localization_key = "GFX_fopo_saw_icon_us"
+	}
+	text = { # RAC, GER
+		trigger = { check_variable = { conflict_id = token:GC_ReichsstaatCabal } tag = GER }
+		localization_key = "GFX_fopo_reichsstaat_african_cabal_icon_GRO"
+	}
+	text = { # Channel Crisis, OFN
+		trigger = {
+			check_variable = { conflict_id = token:GC_ChannelCrisis }
+			OR = {
+				tag = USA
+				tag = ENG
+			}
+		}
+		localization_key = "GFX_fopo_channel_crisis_icon_ofn"
+	}
+	text = { # Channel Crisis, Pakt
+		trigger = { check_variable = { conflict_id = token:GC_ChannelCrisis } tag = GER }
+		localization_key = "GFX_fopo_channel_crisis_icon_pakt"
+	}
+	text = { # EIB, ENG
+		trigger = { check_variable = { conflict_id = token:GC_EnglandInfluenceBattle } tag = ENG }
+		localization_key = "GFX_fopo_england_influence_battle_icon_ENG"
+	}
+	text = { # EIB, USA
+		trigger = { check_variable = { conflict_id = token:GC_EnglandInfluenceBattle } tag = USA }
+		localization_key = "GFX_fopo_england_influence_battle_icon_ENG"
+	}
+	text = { # EIB, GER
+		trigger = { check_variable = { conflict_id = token:GC_EnglandInfluenceBattle } tag = GER }
+		localization_key = "GFX_fopo_england_influence_battle_icon_ENG"
+	}
+	text = { # COG, USA with mandate collapse
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = USA has_global_flag = congo_mandate_collapsed NOT = { has_global_flag = congo_PW_CAF_joined } }
+		localization_key = "GFX_fopo_congo_icon_us_mzb"
+	}
+	text = { # COG, USA without mandate collapse
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = USA NOT = { has_global_flag = congo_PW_CAF_joined } }
+		localization_key = "GFX_fopo_congo_icon_us"
+	}
+	text = { # COG, JAP with mandate collapse
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = JAP has_global_flag = congo_mandate_collapsed NOT = { has_global_flag = congo_PW_CAF_joined } }
+		localization_key = "GFX_fopo_congo_icon_jap_mzb"
+	}
+	text = { # COG, JAP without mandate collapse
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = JAP NOT = { has_global_flag = congo_PW_CAF_joined } }
+		localization_key = "GFX_fopo_congo_icon_jap"
+	}
+	text = { # COG, GER
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = GER NOT = { has_global_flag = congo_PW_CAF_joined } }
+		localization_key = "GFX_fopo_congo_icon_ger"
+	}
+	text = { # COG, USA with mandate collapse and CAF
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = USA
+			AND = {
+				has_global_flag = congo_mandate_collapsed
+				has_global_flag = congo_PW_CAF_joined
+			}
+		}
+		localization_key = "GFX_fopo_congo_icon_us_mzb_CAF"
+	}
+	## COG with CAF
+	text = { # COG, USA without mandate collapse and CAF
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = USA has_global_flag = congo_PW_CAF_joined }
+		localization_key = "GFX_fopo_congo_icon_us_CAF"
+	}
+	text = { # COG, JAP with mandate collapse and CAF
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = JAP
+			AND = {
+				has_global_flag = congo_mandate_collapsed
+				has_global_flag = congo_PW_CAF_joined
+			}
+		}
+		localization_key = "GFX_fopo_congo_icon_jap_mzb_CAF"
+	}
+	text = { # COG, JAP without mandate collapse and CAF
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = JAP has_global_flag = congo_PW_CAF_joined }
+		localization_key = "GFX_fopo_congo_icon_jap_CAF"
+	}
+	text = { # COG, GER and CAF
+		trigger = { check_variable = { conflict_id = token:GC_CongoCW } tag = GER has_global_flag = congo_PW_CAF_joined }
+		localization_key = "GFX_fopo_congo_icon_ger_CAF"
+	}
+	text = { # WAC Scenario 1, USA
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = USA has_global_flag = WAC_scenario_1 }
+		localization_key = "GFX_fopo_wac_icon_us_1"
+	}
+	text = { # WAC Scenario 1, IBR
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = IBR has_global_flag = WAC_scenario_1 }
+		localization_key = "GFX_fopo_wac_icon_us_1"
+	}
+	text = { # WAC Scenario 1, JAP
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = JAP has_global_flag = WAC_scenario_1 }
+		localization_key = "GFX_fopo_wac_icon_jap_1"
+	}
+	text = { # WAC Scenario 1, BRA
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = BRA has_global_flag = WAC_scenario_1 }
+		localization_key = "GFX_fopo_wac_icon_us_1"
+	}
+	text = { # WAC Scenario 2, USA
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = USA has_global_flag = WAC_scenario_2 }
+		localization_key = "GFX_fopo_wac_icon_us_2"
+	}
+	text = { # WAC Scenario 2, IBR
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = IBR has_global_flag = WAC_scenario_2 }
+		localization_key = "GFX_fopo_wac_icon_us_2"
+	}
+	text = { # WAC Scenario 2, JAP
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = JAP has_global_flag = WAC_scenario_2 }
+		localization_key = "GFX_fopo_wac_icon_jap_2"
+	}
+	text = { # WAC Scenario 2, BRA
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = BRA has_global_flag = WAC_scenario_2 }
+		localization_key = "GFX_fopo_wac_icon_us_2"
+	}
+	text = { # WAC Scenario 3, USA
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = USA has_global_flag = WAC_scenario_3 }
+		localization_key = "GFX_fopo_wac_icon_us_3"
+	}
+	text = { # WAC Scenario 3, IBR
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = IBR has_global_flag = WAC_scenario_3 }
+		localization_key = "GFX_fopo_wac_icon_us_3"
+	}
+	text = { # WAC Scenario 3, BRA
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = BRA has_global_flag = WAC_scenario_3 }
+		localization_key = "GFX_fopo_wac_icon_us_3"
+	}
+	text = { # WAC Scenario 3, JAP
+		trigger = { check_variable = { conflict_id = token:GC_WAC } tag = JAP has_global_flag = WAC_scenario_3 }
+		localization_key = "GFX_fopo_wac_icon_jap_3"
+	}
+	text = { # Angola Civil War, USA
+		trigger = { check_variable = { conflict_id = token:GC_AngolaCW } tag = USA }
+		localization_key = "GFX_fopo_angola_civil_war_icon_us"
+	}
+	text = { # Angola Civil War, Japan
+		trigger = { check_variable = { conflict_id = token:GC_AngolaCW } tag = JAP }
+		localization_key = "GFX_fopo_angola_civil_war_icon_jap"
+	}
+
+	text = { # Oil Crisis, supporting Italy, only Yemen
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Oman_CW
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			is_in_faction_with = ITA
+			OR = {
+				tag = USA
+				tag = JAP
+			}
+		}
+		localization_key = GFX_fopo_oc_icon_proitaly_yemen
+	}
+	text = { # Oil Crisis, supporting Italy, Yemen and Oman
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			is_in_faction_with = ITA
+			OR = {
+				tag = USA
+				tag = JAP
+			}
+		}
+		localization_key = GFX_fopo_oc_icon_proitaly_yemen_oman
+	}
+	text = { # Oil Crisis, supporting Italy, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Egypt_CW
+			}
+			is_in_faction_with = ITA
+			OR = {
+				tag = USA
+				tag = JAP
+			}
+		}
+		localization_key = GFX_fopo_oc_icon_proitaly_no_egypt
+	}
+	text = { # Oil Crisis, supporting Italy, everything
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			is_in_faction_with = ITA
+			OR = {
+				tag = USA
+				tag = JAP
+			}
+		}
+		localization_key = GFX_fopo_oc_icon_proitaly_all
+	}
+	text = { # Oil Crisis, GER, only Yemen
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Oman_CW
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = GER
+		}
+		localization_key = GFX_fopo_oc_icon_ger_only_yemen
+	}
+	text = { # Oil Crisis, JAP, only Yemen
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Oman_CW
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = JAP
+		}
+		localization_key = GFX_fopo_oc_icon_jap_only_yemen
+	}
+	text = { # Oil Crisis, JAP, only Yemen
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Oman_CW
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = USA
+		}
+		localization_key = GFX_fopo_oc_icon_usa_yemen
+	}
+	text = { # Oil Crisis, GER, only Yemen Oman
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = GER
+		}
+		localization_key = GFX_fopo_oc_icon_ger_yemen_oman
+	}
+	text = { # Oil Crisis, JAP, only Yemen Oman
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = JAP
+		}
+		localization_key = GFX_fopo_oc_icon_jap_yemen_oman
+	}
+	text = { # Oil Crisis, USA, only Yemen Oman
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Iraq_CW
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = USA
+		}
+		localization_key = GFX_fopo_oc_icon_usa_yemen_oman
+	}
+	text = { # Oil Crisis, GER, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = GER
+		}
+		localization_key = GFX_fopo_oc_icon_ger_no_egypt
+	}
+	text = { # Oil Crisis, JAP, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = JAP
+		}
+		localization_key = GFX_fopo_oc_icon_jap_no_egypt
+	}
+	text = { # Oil Crisis, USA, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			NOT = {
+				has_global_flag = OC_Egypt_CW
+			}
+			tag = USA
+		}
+		localization_key = GFX_fopo_oc_icon_usa_no_egypt
+	}
+	text = { # Oil Crisis, GER, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			tag = GER
+		}
+		localization_key = GFX_fopo_oc_icon_ger
+	}
+	text = { # Oil Crisis, JAP, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			tag = JAP
+		}
+		localization_key = GFX_fopo_oc_icon_jap
+	}
+	text = { # Oil Crisis, USA, no Egypt
+		trigger = {
+			check_variable = { conflict_id = token:GC_OilCrisis }
+			tag = USA
+		}
+		localization_key = GFX_fopo_oc_icon_usa
+	}
+	text = { # IBW, Fascist Support
+		trigger = {
+			check_variable = { conflict_id = token:GC_IberianWars }
+			OR = {
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = SPS.id }
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = FZL.id }
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = FSR.id }
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = POR.id }
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = GNS.id }
+			}
+		}
+		localization_key = "GFX_fopo_iberian_wars_fascist_support"
+	}
+	text = { # IBW, Dems Support
+		trigger = {
+			check_variable = { conflict_id = token:GC_IberianWars }
+			OR = {
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = SPR.id }
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = RPP.id }
+				is_in_array = { ROOT.Iberian_Wars_supported_factions = PPR.id }
+			}
+		}
+		localization_key = "GFX_fopo_iberian_wars_dem_support"
+	}
+	text = { # Trinidad BPR
+		trigger = { check_variable = { conflict_id = token:GC_TrinidadRev } }
+		localization_key = "GFX_fopo_trinidad_icon"
+	}
+
+	text = { # C.A Unification DC
+		trigger = { check_variable = { conflict_id = token:GC_Turkestan } tag = TUR }
+		localization_key = "GFX_fopo_turkes_kenes_icon_USA"
+	}
+	text = { # C.A Unification DC
+		trigger = { check_variable = { conflict_id = token:GC_Turkestan } tag = GER }
+		localization_key = "GFX_fopo_turkes_kenes_icon_GER"
+	}
+	text = { # C.A Unification DC
+		trigger = { check_variable = { conflict_id = token:GC_Turkestan } tag = JAP }
+		localization_key = "GFX_fopo_turkes_kenes_icon_JAP"
+	}
+
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MozambiqueCW } tag = USA USA = { has_country_flag = US_aid_mozambique_simango } }
+		localization_key = GFX_fopo_mozambique_3_way_icon_USA
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MozambiqueCW } tag = USA }
+		localization_key = GFX_fopo_mozambique_2_way_icon_USA
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MozambiqueCW } tag = JAP USA = { has_country_flag = US_aid_mozambique_simango } }
+		localization_key = GFX_fopo_mozambique_3_way_icon_JAP
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MozambiqueCW } tag = JAP }
+		localization_key = GFX_fopo_mozambique_2_way_icon_JAP
+	}
+
+	text = { # Balintawak Blitz USA
+		trigger = { check_variable = { conflict_id = token:GC_BalintawakBlitz } tag = USA }
+		localization_key = "GFX_fopo_philippines_blitz_icon_us"
+	}
+
+	text = { # Balintawak Blitz JAP
+		trigger = { check_variable = { conflict_id = token:GC_BalintawakBlitz } tag = JAP }
+		localization_key = "GFX_fopo_philippines_blitz_icon_jap"
+	}
+	text = { # The War for the Philippines - USA
+		trigger = { check_variable = { conflict_id = token:GC_PhilippinesWar } tag = USA }
+		localization_key = "GFX_fopo_philippines_prep_us"
+	}
+	text = { # The War for the Philippines - JAP
+		trigger = { check_variable = { conflict_id = token:GC_PhilippinesWar } tag = JAP }
+		localization_key = "GFX_fopo_philippines_prep_jap"
+	}
+
+	text = { # The War for the Philippines - Landing - Huks friendly - USA
+		trigger = { check_variable = { conflict_id = token:GC_PhilippinesWar } tag = USA has_global_flag = PHI_landing_ongoing USA = { NOT = { has_country_flag = PHI_negotiations_failed } } }
+		localization_key = "GFX_fopo_philippines_landing_us_1"
+	}
+
+	text = { # The War for the Philippines - Landing - Huks unfriendly - USA
+		trigger = { check_variable = { conflict_id = token:GC_PhilippinesWar } tag = USA has_global_flag = PHI_landing_ongoing USA = { has_country_flag = PHI_negotiations_failed } }
+		localization_key = "GFX_fopo_philippines_landing_us_2"
+	}
+
+
+	text = { # The War for the Philippines - Landing - JAP
+		trigger = { check_variable = { conflict_id = token:GC_PhilippinesWar } tag = JAP has_global_flag = PHI_landing_ongoing }
+		localization_key = "GFX_fopo_blank_icon"
+	}
+
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_SAWReconstruction } }
+		localization_key = "GFX_fopo_mandates_icon"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MalagasyCW } tag = USA }
+		localization_key = "GFX_fopo_madagascar_icon"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MalagasyCW } tag = GER }
+		localization_key = "GFX_fopo_madagascar_icon_ger"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_MalagasyCW } tag = JAP }
+		localization_key = "GFX_fopo_madagascar_icon"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_PhilippinesReconstruction } }
+		localization_key = "GFX_fopo_philippines_reconstruction"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_ManoCamapign } tag = JAP }
+		localization_key = "GFX_fopo_mano_campaign_jap"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_ManoCamapign } tag = USA }
+		localization_key = "GFX_fopo_mano_campaign_usa"
+	}
+	text = {
+		trigger = {
+			check_variable = { conflict_id = token:GC_Orungu }
+			tag = USA
+			NOT = {
+				has_global_flag = orungu_conflict_CAF
+			}
+		}
+		localization_key = "GFX_fopo_orungu_icon_USA"
+	}
+	text = {
+		trigger = {
+			check_variable = { conflict_id = token:GC_Orungu }
+			tag = USA
+			has_global_flag = orungu_conflict_CAF
+		}
+		localization_key = "GFX_fopo_orungu_CAF_icon_USA"
+	}
+	text = {
+		trigger = {
+			check_variable = { conflict_id = token:GC_Orungu }
+			tag = USA
+			NOT = {
+				has_global_flag = orungu_conflict_CAF
+			}
+		}
+		localization_key = "GFX_fopo_orungu_icon_JAP"
+	}
+	text = {
+		trigger = {
+			check_variable = { conflict_id = token:GC_Orungu }
+			tag = USA
+			has_global_flag = orungu_conflict_CAF
+		}
+		localization_key = "GFX_fopo_orungu_CAF_icon_JAP"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_SAWWithdrawal } tag = GER }
+		localization_key = "GFX_fopo_saw_withdrawal"
+	}
+	text = {
+		trigger = { check_variable = { conflict_id = token:GC_WACReconstruction } }
+		localization_key = "GFX_fopo_wafr_reconstruction_icon"
+	}
+	text = {
+		trigger = {
+			check_variable = { conflict_id = token:GC_Haitian_Civil_War }
+			NOT = {
+				has_global_flag = HIS_trujillo_blitz_ongoing
+			}
+			tag = USA
+		}
+		localization_key = "GFX_fopo_haitian_civil_war_icon_USA"
+	}
+	text = { # Haitian Blitz
+		trigger = {
+			check_variable = { conflict_id = token:GC_Haitian_Civil_War }
+			has_global_flag = HIS_trujillo_blitz_ongoing
+		}
+		localization_key = "GFX_fopo_haitian_blitz_icon_USA"
+	}
+	text = { # Puerto Plata, USA + MEX
+		trigger = {
+			check_variable = { conflict_id = token:GC_PuertoPlata }
+			NOT = { 
+				has_global_flag = PPI_ceasefire_happening
+				has_global_flag = PPI_civil_war_ongoing 
+			}
+			OR = {
+				tag = USA
+				tag = MEX
+			}
+		}
+		localization_key = "GFX_fopo_puerto_plata_icon_USA"
+	}
+	text = { #Puerto Plata, IBR + GER
+		trigger = { 
+			check_variable = { conflict_id = token:GC_PuertoPlata }
+			NOT = { 
+				has_global_flag = PPI_ceasefire_happening
+				has_global_flag = PPI_civil_war_ongoing 
+			}
+			OR = {
+				tag = IBR
+				tag = GER
+			}
+		}
+		localization_key = "GFX_fopo_puerto_plata_icon_IBR"
+	}
+	text = { #Puerto Plata, Ceasefire
+		trigger = {
+			check_variable = { conflict_id = token:GC_PuertoPlata }
+			has_global_flag = PPI_ceasefire_happening
+			NOT = { has_global_flag = PPI_civil_war_ongoing }
+		}
+		localization_key = "GFX_fopo_puerto_plata_ceasefire"
+	}	
+	text = { #Puerto Plata, Ceasefire Broken, USA + MEX
+		trigger = {
+			check_variable = { conflict_id = token:GC_PuertoPlata }
+			NOT = { has_global_flag = PPI_ceasefire_happening }
+			has_global_flag = PPI_civil_war_ongoing
+			OR = {
+				tag = USA
+				tag = MEX
+			}	
+		}
+		localization_key = "GFX_fopo_puerto_plata_ceasefire_broken"
+	}		
+	text = { #Puerto Plata, Ceasefire Broken, GER + IBR
+		trigger = {
+			check_variable = { conflict_id = token:GC_PuertoPlata }
+			NOT = { has_global_flag = PPI_ceasefire_happening }
+			has_global_flag = PPI_civil_war_ongoing
+			OR = {
+				tag = GER
+				tag = IBR
+			}	
+		}
+		localization_key = "GFX_fopo_puerto_plata_ceasefire_broken_ger_ibr"
+	}					
+	text = { # French Reclamation
+		trigger = {
+			check_variable = { conflict_id = token:GC_FranceCW }
+			OR = {
+				has_global_flag = FFR_reclamation_happening
+				has_global_flag = FFR_reclamation_civil_war_happening
+			}
+			OR = {
+				tag = USA
+				tag = IBR
+			}
+		}
+		localization_key = "GFX_fopo_french_reclamation_usa_icon"
+	}
+	text = { # French Reclamation
+		trigger = {
+			check_variable = { conflict_id = token:GC_FranceCW }
+			OR = {
+				has_global_flag = FFR_reclamation_happening
+				has_global_flag = FFR_reclamation_civil_war_happening
+			}
+			OR = {
+				tag = GER
+			}
+		}
+		localization_key = "GFX_fopo_french_reclamation_ger_icon"
+	}
+	text = { # French Civil War
+		trigger = {
+			check_variable = { conflict_id = token:GC_FranceCW }
+		}
+		localization_key = "GFX_fopo_french_civil_war_icon"
+	}
+	text = { # Colombia Civil War - COL
+		trigger = {
+			check_variable = { conflict_id = token:GC_ColombiaCW }
+			check_variable = { COL_faction_support = COL.id }
+		}
+		localization_key = "GFX_fopo_colombian_civil_war_icon_COL"
+	}
+	text = { # Colombia Civil War - CLL
+		trigger = {
+			check_variable = { conflict_id = token:GC_ColombiaCW }
+			check_variable = { COL_faction_support = CLL.id }
+		}
+		localization_key = "GFX_fopo_colombian_civil_war_icon_CLL"
+	}
+	text = { # Colombia Civil War - CLC
+		trigger = {
+			check_variable = { conflict_id = token:GC_ColombiaCW }
+			check_variable = { COL_faction_support = CLC.id }
+		}
+		localization_key = "GFX_fopo_colombian_civil_war_icon_CLC"
+	}
+	text = { # Colombia Civil War - CLD
+		trigger = {
+			check_variable = { conflict_id = token:GC_ColombiaCW }
+			check_variable = { COL_faction_support = CLD.id }
+		}
+		localization_key = "GFX_fopo_colombian_civil_war_icon_CLD"
+	}
+	# text = {
+	# 	trigger = { check_variable = { conflict_id = token: } tag = BRA }
+	# 	localization_key = "GFX_fopo_south_american_cold_war_bra"
+	# }
+	# text = {
+	# 	trigger = { check_variable = { conflict_id = token: } tag = ARG }
+	# 	localization_key = "GFX_fopo_south_american_cold_war_arg"
+	# }
+	text = { # Iceland - USA
+		trigger = { check_variable = { conflict_id = token:GC_IcelandElections } tag = USA }
+		localization_key = "GFX_fopo_iceland_ref_us"
+	}
+	text = { # Iceland - GER
+		trigger = { check_variable = { conflict_id = token:GC_IcelandElections } tag = GER }
+		localization_key = "GFX_fopo_iceland_ref_ger"
+	}
+	text = { # Haiti - USA
+		trigger = { check_variable = { conflict_id = token:GC_Haitian_Civil_War } tag = USA }
+		localization_key = "GFX_fopo_blank_icon"
+	}
+	text = { # Operation Bin Qasim - Pakt
+		trigger = { check_variable = { conflict_id = token:GC_OperationBQ } tag = GER }
+		localization_key = "GFX_fopo_indian_civil_war_GER"
+	}
+	text = { # Indian Civil War - Japan
+		trigger = { check_variable = { conflict_id = token:GC_IndianCW } tag = JAP }
+		localization_key = "GFX_fopo_indian_civil_war_JAP"
+	}
+	text = { # Indian Civil War - USA
+		trigger = { check_variable = { conflict_id = token:GC_IndianCW } tag = USA }
+		localization_key = "GFX_fopo_indian_civil_war_USA"
+	}
+	text = { # Subcontinental Crisis - Pakt
+		trigger = { check_variable = { conflict_id = token:GC_SubcontinentalCrisis } tag = GER }
+		localization_key = "GFX_fopo_subcontinental_crisis_icon_pakt"
+	}
+	text = { # Subcontinental Crisis - Japan
+		trigger = { check_variable = { conflict_id = token:GC_SubcontinentalCrisis } tag = JAP }
+		localization_key = "GFX_fopo_subcontinental_crisis_icon_cps"
+	}
+	text = { # Paraguay
+		trigger = { check_variable = { conflict_id = token:GC_ParaguayanBushWar } tag = BRA }
+		localization_key = "GFX_fopo_paraguayan_bush_war_icon_bra"
+	}
+	text = { # Paraguay
+		trigger = { check_variable = { conflict_id = token:GC_ParaguayanBushWar } tag = ARG }
+		localization_key = "GFX_fopo_paraguayan_bush_war_icon_arg"
+	}
+	text = { # Cayenne
+		trigger = { check_variable = { conflict_id = token:GC_CayenneReferendum } tag = BRA }
+		localization_key = "GFX_fopo_cayenne_referendum_icon_bra"
+	}
+	text = { # Andean Treaty
+		trigger = { check_variable = { conflict_id = token:GC_BoliviaTreatyNegotiation } tag = BRA }
+		localization_key = "GFX_fopo_bolivia_andean_treaty"
+	}
+	text = { # Mining War
+		trigger = { check_variable = { conflict_id = token:GC_BoliviaMiningWar } tag = BRA }
+		localization_key = "GFX_fopo_bolivia_mining_war"
+	}
+	text = { # Brazilian Nuke Negotiations
+		trigger = {
+			check_variable = { conflict_id = token:GC_BrazilNuclearNegotiation }
+			OR = { tag = BRA tag = USA }
+		}
+		localization_key = "GFX_fopo_BRA_nuke_negotiations_icon"
+	}
+	text = { # South Atlantic War
+		trigger = { check_variable = { conflict_id = token:GC_SouthAtlanticWar } tag = BRA }
+		localization_key = "GFX_fopo_south_american_war_bra"
+	}
+	text = { # Easter Coup - Government
+		trigger = { 
+			check_variable = { conflict_id = token:GC_EasterCoup }
+			tag = MEX
+		}
+		localization_key = "GFX_fopo_easter_coup_government"
+	}
+	text = { # Easter Coup - Coupists
+		trigger = { 
+			check_variable = { conflict_id = token:GC_EasterCoup }
+			OR = { tag = IBR tag = ARG tag = COL tag = DOM }
+		}
+		localization_key = "GFX_fopo_easter_coup_coupists"
+	}
+	text = { # Caracas Nights - Government
+		trigger = {
+			check_variable = { conflict_id = token:GC_CaracasNights }
+			tag = MEX
+		}
+		localization_key = "GFX_fopo_caracas_nights_government"
+	}
+	text = { # Caracas Nights - Coupists
+		trigger = {
+			check_variable = { conflict_id = token:GC_CaracasNights }
+			tag = IBR
+		}
+		localization_key = "GFX_fopo_caracas_nights_coupists"
+	}
+	text = { # Kingston Riots - USA
+		trigger = { 
+			check_variable = { conflict_id = token:GC_KingstonRiots }
+			tag = USA
+		}
+		localization_key = "GFX_fopo_kingston_riots_USA"
+	}
+	text = { # Kingston Riots - IBR
+		trigger = { 
+			check_variable = { conflict_id = token:GC_KingstonRiots }
+			tag = IBR
+		}
+		localization_key = "GFX_fopo_kingston_riots_IBR"
+	}
+	text = { # Kingston Riots - MEX
+		trigger = { 
+			check_variable = { conflict_id = token:GC_KingstonRiots }
+			tag = MEX
+		}
+		localization_key = "GFX_fopo_kingston_riots_MEX"
+	}
+	text = { # Third Morocco War
+		trigger = { check_variable = { conflict_id = token:GC_ThirdMoroccoWar } }
+		localization_key = "GFX_fopo_third_morocco_war_IBR"
+	}
+	text = { # Essequibo Crisis
+		trigger = {
+			check_variable = { conflict_id = token:GC_Essequibo_Crisis }
+		}
+		localization_key = "GFX_fopo_essequibo_crisis_USA"
+	}
+	text = { # Venezuelan Civil War
+		trigger = {
+			check_variable = { conflict_id = token:GC_Essequibo_Crisis }
+			has_global_flag = OFN_Invades_Venezuela
+		}
+		localization_key = "GFX_fopo_blank_icon"
+	}
+	text = { # Salvadoran Coup - IBR
+		trigger = { 
+			check_variable = { conflict_id = token:GC_SalvadoranCoup }
+			OR = {
+				tag = IBR
+				tag = JAP
+			}
+		}
+		localization_key = "GFX_fopo_salvador_coup_IBR"
+	}
+	text = { # Salvadoran Coup - MEX
+		trigger = { 
+			check_variable = { conflict_id = token:GC_SalvadoranCoup }
+			tag = MEX
+		}
+		localization_key = "GFX_fopo_salvador_coup_MEX"
+	}
+	text = { # Antilles Referendum - MEX&IBR
+		trigger = { 
+			check_variable = { conflict_id = token:GC_FrenchWestIndiesReferendum }
+			OR = {
+				tag = IBR
+				tag = MEX
+			}
+		}
+		localization_key = "GFX_fopo_antilles_referendum_autonomy"
+	}
+	text = { # Antilles Referendum - USA
+		trigger = { 
+			check_variable = { conflict_id = token:GC_FrenchWestIndiesReferendum }
+			tag = USA
+		}
+		localization_key = "GFX_fopo_antilles_referendum_confederation"
+	}
+	text = { # Venezuelan Revolution
+		trigger = { 
+			check_variable = { conflict_id = token:GC_VenezuelanRevolution }
+			OR = {	
+				tag = IBR
+				tag = USA
+				tag = GER
+				tag = MEX
+			}
+		}
+		localization_key = "GFX_fopo_venezuelan_revolution"
+	}
+	text = {
+		localization_key = "GFX_fopo_blank_icon"
+	}
+}

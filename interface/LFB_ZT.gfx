@@ -129,4 +129,8 @@ spriteTypes = {
 		name = "GFX_ZT_global_conflict_icon"
 		texturefile = "gfx/scripted_gui/COX_ZT/global_conflict_tab_icon.png"
 	}
+	spriteType = {
+		name = "GFX_fopo_lfb_changzheng"
+		texturefile = "gfx/interface/proxy_wars/fopo_gui/category_icons/lfb_changzheng.png"
+	}
 }
