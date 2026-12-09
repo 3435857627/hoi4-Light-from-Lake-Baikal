@@ -133,4 +133,12 @@ spriteTypes = {
 		name = "GFX_fopo_lfb_changzheng"
 		texturefile = "gfx/interface/proxy_wars/fopo_gui/category_icons/lfb_changzheng.png"
 	}
+	spriteType = {
+		name = "GFX_decision_icon_lfb_changzheng"
+		texturefile = "gfx/interface/decisions/decision_icons/lfb_changzheng_icon.png"
+	}
+	spriteType = {
+		name = "GFX_decision_pic_lfb_changzheng"
+		texturefile = "gfx/interface/decisions/decision_icons/lfb_changzheng_banner.png"
+	}
 }
