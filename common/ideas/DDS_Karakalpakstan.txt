@@ -23,9 +23,10 @@ ideas = {
 				military_supervision_policy_monthly_rate = -1
 				training_policy_monthly_rate = -1
 			}
-			KAZ = {
-						extra_trade_to_target_factor = 0.4
-					}
+			targeted_modifier = {
+				tag = KAZ
+				extra_trade_to_target_factor = 0.4
+			}
 		}
 
 

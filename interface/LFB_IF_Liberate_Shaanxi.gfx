@@ -33,7 +33,6 @@ spriteTypes = {
 		}
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = yes
-		legacy_lazy_load = no
 	}
 	frameAnimatedSpriteType = {
         name = "GFX_COX_Liberate_Shaanxi_pro_Animation"

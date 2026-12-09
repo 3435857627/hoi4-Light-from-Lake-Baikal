@@ -22,7 +22,6 @@ Open_the_Gate_of_Steiner = {
 
 second_land_reform = {
 	icon = GFX_second_land_reform
-	desc = COX_LR_desc
 	allowed = {
 		tag = COX
 		hidden_trigger = {

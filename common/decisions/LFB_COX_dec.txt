@@ -1489,9 +1489,9 @@ Open_the_Gate_of_Steiner = {
 		icon = GFX_second_land_reform
 		allowed = {
 			tag = COX
-			COX = {
-				owns_state = 617
-			}
+		}
+		available = {
+			owns_state = 617
 		}
 		complete_effect = {
 			617 = {

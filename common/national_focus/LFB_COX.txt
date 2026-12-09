@@ -4007,10 +4007,6 @@ focus_tree = {
 		y = 0
 		cost = 2
 
-		hidden_effect = {
-			set_country_flag = COX_ZT_changzheng_unlocked
-		}
-
 		ai_will_do = {
 			factor = 10
 		}
@@ -4018,6 +4014,9 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.05
 			add_ideas = LFB_ZT_mobilization
+			hidden_effect = {
+				set_country_flag = COX_ZT_changzheng_unlocked
+			}
 		}
 	}
 

@@ -530,12 +530,14 @@ XBJ_northwest_crisis = {
 			always = no
 		}
 		available = {
-			906 = {
-				NOT = {
-					is_controlled_by = XBJ
+			custom_trigger_tooltip = {
+				tooltip = COX_northwest_crisis_denfence_Jap_tt
+				906 = {
+					NOT = {
+						is_controlled_by = XBJ
+					}
 				}
 			}
-			tooltip = COX_northwest_crisis_denfence_Jap_tt
 		}
 		is_good = no
 		selectable_mission = no

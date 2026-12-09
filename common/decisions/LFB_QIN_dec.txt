@@ -1,11 +1,11 @@
 QIN_invasion = {
     QIN_GAN_invasion_countdown = {
         allowed = {
-			AND = {
-				tag = QIN
-				NOT = {
-                    has_global_flag = GAN_invasion_happened
-                }
+			tag = QIN
+		}
+		visible = {
+			NOT = {
+				has_global_flag = GAN_invasion_happened
 			}
 		}
 		available = {

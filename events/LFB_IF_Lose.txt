@@ -44,7 +44,7 @@ country_event = {#我军败了
 		name = DCG.2.a
 		country_event = { id = DCG.101 days = 7 }
 		hidden_effect = {
-			LFB_IF_Northwest_Effects = yes
+			LFB_IF_DCG_Northwest_Effects = yes
 		}
 	}
 }

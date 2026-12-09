@@ -606,46 +606,12 @@ country_event = {
 			if = {
 				limit = {
 					AND = {
-					check_variable = { 
-						var = COX_NN_CPC_willing
-						value = 3
-						compare = greater_than_or_equals
-					}
-					check_variable = {
-						var = COX_NN_KMT_willing
-						value = 4
-						compare = less_than
-					}
-					}
-				}
-				country_event = { id = LFBUG.101 days = 1 }
-			}
-			if = {
-				limit = {
-					AND = {
-					check_variable = { 
-						var = COX_NN_CPC_willing
-						value = 3
-						compare = less_than
-					}
-					check_variable = {
-						var = COX_NN_KMT_willing
-						value = 4
-						compare = greater_than_or_equals
-					}
-					}
-				}
-				country_event = { id = LFBUG.201 days = 1 }
-			}
-			if = {
-				limit = {
-					AND = {
-						check_variable = { 
+						check_variable = {
 							var = COX_NN_CPC_willing
 							value = 3
 							compare = greater_than_or_equals
 						}
-						check_variable = { 
+						check_variable = {
 							var = COX_NN_KMT_willing
 							value = 4
 							compare = greater_than_or_equals
@@ -655,20 +621,53 @@ country_event = {
 				country_event = { id = LFBUG.10 days = 1 }
 			}
 			else = {
-				# 兜底（死区）：双方都没过线时，由「相对更不配合」的一方决定走哪条失败线
-				# 缺口 = 门槛 − 实际值（CPC 门槛 3、KMT 门槛 4）；谁缺口大谁就是「较差一方」
-				set_temp_variable = { temp_NN_cpc_gap = 3 }
-				subtract_from_temp_variable = { temp_NN_cpc_gap = COX_NN_CPC_willing }
-				set_temp_variable = { temp_NN_kmt_gap = 4 }
-				subtract_from_temp_variable = { temp_NN_kmt_gap = COX_NN_KMT_willing }
+				# 兜底：没同时过线时，按「缺口」判谁更不配合（CPC 门槛 3、KMT 门槛 4）
 				if = {
-					limit = { check_variable = { temp_NN_kmt_gap >= temp_NN_cpc_gap } }
-					# KMT 更不配合 -> 「不识好歹」线
+					limit = {
+						check_variable = {
+							var = COX_NN_CPC_willing
+							value = 3
+							compare = greater_than_or_equals
+						}
+					}
+					# CPC 已过线 -> 责任在 KMT：「不识好歹」
 					country_event = { id = LFBUG.101 days = 1 }
 				}
 				else = {
-					# CPC 更不配合 -> 「欺人太甚」线
-					country_event = { id = LFBUG.201 days = 1 }
+					if = {
+						limit = {
+							check_variable = {
+								var = COX_NN_KMT_willing
+								value = 4
+								compare = greater_than_or_equals
+							}
+						}
+						# KMT 已过线 -> 责任在 CPC：「欺人太甚」
+						country_event = { id = LFBUG.201 days = 1 }
+					}
+					else = {
+						# gap = 门槛 - 实际值；gap 越大表示越不配合
+						set_temp_variable = { temp_NN_cpc_gap = 3 }
+						subtract_from_temp_variable = { temp_NN_cpc_gap = COX_NN_CPC_willing }
+						set_temp_variable = { temp_NN_kmt_gap = 4 }
+						subtract_from_temp_variable = { temp_NN_kmt_gap = COX_NN_KMT_willing }
+						# 用两个 gap 的差做单变量比较，避免 check_variable 里套变量
+						set_temp_variable = { temp_NN_gap_delta = temp_NN_kmt_gap }
+						subtract_from_temp_variable = { temp_NN_gap_delta = temp_NN_cpc_gap }
+						if = {
+							limit = {
+								check_variable = {
+									var = temp_NN_gap_delta
+									value = 0
+									compare = greater_than_or_equals
+								}
+							}
+							country_event = { id = LFBUG.101 days = 1 }
+						}
+						else = {
+							country_event = { id = LFBUG.201 days = 1 }
+						}
+					}
 				}
 			}
 		}

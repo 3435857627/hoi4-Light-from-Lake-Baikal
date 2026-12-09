@@ -102,7 +102,6 @@ spriteTypes = {
         textureFile2 = "gfx/scripted_gui/COX_GAW/Advantage_Stage_Overlay_Empty.png"
         size = { x = 398 y = 28 }
 		effectFile = "gfx/FX/progress.lua"
-		legacy_lazy_load = no
     }
 	###特殊行动###
 	spriteType = {

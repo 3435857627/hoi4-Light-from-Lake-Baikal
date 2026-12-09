@@ -94,7 +94,6 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = no
 
-		legacy_lazy_load = no
 	}
 	progressbartype = {#618 alt
 		name = "GFX_COX_landreform_618_unrest_progressbar"
@@ -107,7 +106,6 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = no
 
-		legacy_lazy_load = no
 	}
 	progressbartype = {
 		name = "GFX_PRC_tugai_GUI_nongu"
@@ -120,7 +118,6 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = no
 
-		legacy_lazy_load = no
 	}
 	progressbartype = {
 		name = "GFX_PRC_tugai_GUI_shuili"
@@ -133,7 +130,6 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = no
 
-		legacy_lazy_load = no
 	}
 	progressbartype = {
 		name = "GFX_PRC_tugai_GUI_tugai"
@@ -146,7 +142,6 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = no
 
-		legacy_lazy_load = no
 	}
 
 	spriteType = {

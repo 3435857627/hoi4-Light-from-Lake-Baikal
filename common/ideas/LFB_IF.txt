@@ -184,7 +184,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			name = "COX_Nanking_Negotiation"
 			modifier = {
-				custom_modifer_tooltip = "COX_Nanking_Negotiation_tt"
+				custom_modifier_tooltip = "COX_Nanking_Negotiation_tt"
 			}
 		}
     }

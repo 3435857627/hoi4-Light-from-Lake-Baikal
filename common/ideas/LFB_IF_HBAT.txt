@@ -104,7 +104,7 @@ ideas = {
 			}
 			targeted_modifier = {
 				tag = COX
-				defence_bonus_against = -0.1
+				defense_bonus_against = -0.1
 			}
 		}
 		MAN_Fort_Lv3 = {
@@ -156,12 +156,12 @@ hidden_ideas = {
 			targeted_modifier = {
 				tag = NCC
 				attack_bonus_against = 0.05
-				defense_bonus_agains = 0.05
+				defense_bonus_against = 0.05
 			}
 			targeted_modifier = {
 				tag = MAN
 				attack_bonus_against = 0.05
-				defense_bonus_agains = 0.05
+				defense_bonus_against = 0.05
 			}
 		}
 		COX_GAW_GUI_Resolution_03_lv2 = {
@@ -173,17 +173,17 @@ hidden_ideas = {
 			targeted_modifier = {
 				tag = JAP
 				attack_bonus_against = 0.1
-				defense_bonus_agains = 0.1
+				defense_bonus_against = 0.1
 			}
 			targeted_modifier = {
 				tag = NCC
 				attack_bonus_against = 0.1
-				defense_bonus_agains = 0.1
+				defense_bonus_against = 0.1
 			}
 			targeted_modifier = {
 				tag = MAN
 				attack_bonus_against = 0.1
-				defense_bonus_agains = 0.1
+				defense_bonus_against = 0.1
 			}
 		}
 		COX_GAW_GUI_Resolution_03_lv3 = {
@@ -195,17 +195,17 @@ hidden_ideas = {
 			targeted_modifier = {
 				tag = JAP
 				attack_bonus_against = 0.15
-				defense_bonus_agains = 0.15
+				defense_bonus_against = 0.15
 			}
 			targeted_modifier = {
 				tag = NCC
 				attack_bonus_against = 0.15
-				defense_bonus_agains = 0.15
+				defense_bonus_against = 0.15
 			}
 			targeted_modifier = {
 				tag = MAN
 				attack_bonus_against = 0.15
-				defense_bonus_agains = 0.15
+				defense_bonus_against = 0.15
 			}
 		}
 		COX_GAW_GUI_Resolution_05_lv1 = {

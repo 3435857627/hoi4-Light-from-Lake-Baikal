@@ -26,6 +26,5 @@ COX_Nanking_Negotiation_category = {
 			}
 		}
 	}
-	desc = LFB_desc
 	priority = 100
 }

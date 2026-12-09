@@ -4,7 +4,6 @@ characters = {
 		portraits = {
 			civilian = { large = "gfx/leaders/NCC/Xu_Liang.png" }
 		}
-		desc = ""
 		country_leader = {
 			desc = "NCC_xu_liang_desc"
 			ideology = fascism_corporatism_subtype
