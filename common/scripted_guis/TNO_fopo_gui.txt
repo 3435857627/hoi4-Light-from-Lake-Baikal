@@ -95,6 +95,10 @@ scripted_gui = {
 			homefront_btn_visible = {
 				TNO_fopo_should_display_homefront = yes
 			}
+			tabs_visible = {
+				# 长征面板自绘可穿透点击的左栏外框。
+				NOT = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
+			}
 			conflict_status_visible = {
 				TNO_fopo_should_display_homefront = no
 				NOT = { check_variable = { selected_conflict_id = token:GC_LFB_Changzheng } }
